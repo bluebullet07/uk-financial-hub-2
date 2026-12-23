@@ -71,7 +71,7 @@
     banner.className = 'cookie-banner';
     banner.setAttribute('aria-label', 'Cookie choice');
     banner.innerHTML = `
-      <p>Can we use Google Analytics cookies to count visits and see which pages help? The numbers you type into calculators are never sent. We'll remember your choice on this device. <a href="privacy.html#cookies">Read more</a></p>
+      <p>Can we use Google Analytics cookies to count visits and see which pages help? The numbers you type into calculators are never sent. We'll remember your choice on this device. <a href="/privacy.html#cookies">Read more</a></p>
       <div class="cookie-banner-buttons">
         <button type="button" class="btn" data-choice="rejected">Reject</button>
         <button type="button" class="btn" data-choice="accepted">Accept</button>
