@@ -213,18 +213,18 @@ function updateTaxBreakdownChart(income, tax, ni, pension, studentLoan) {
   
   const data = [netIncome, tax, ni];
   const labels = ['Take-Home Pay', 'Income Tax', 'National Insurance'];
-  const colors = ['#10b981', '#ef4444', '#f59e0b'];
+  const colors = ['#5fb3a8', '#d9483a', '#f2b880'];
   
   if (pension > 0) {
     data.push(pension);
     labels.push('Pension');
-    colors.push('#6366f1');
+    colors.push('#7a9fb0');
   }
   
   if (studentLoan > 0) {
     data.push(studentLoan);
     labels.push('Student Loan');
-    colors.push('#8b5cf6');
+    colors.push('#ffb09c');
   }
   
   taxBreakdownChart = new Chart(ctx, {
@@ -283,7 +283,7 @@ function updateTaxBandsChart(breakdown) {
       datasets: [{
         label: 'Tax Paid',
         data: taxPaid,
-        backgroundColor: '#2563eb',
+        backgroundColor: '#0b5d63',
         borderWidth: 0
       }]
     },
@@ -303,9 +303,9 @@ function updateTaxBandsChart(breakdown) {
       scales: {
         y: {
           beginAtZero: true,
-          grid: { color: '#27272a' },
+          grid: { color: '#d5dcdc' },
           ticks: {
-            color: '#B4B4BC',
+            color: '#434c52',
             callback: function(value) {
               return '£' + (value / 1000).toFixed(0) + 'k';
             }
@@ -352,7 +352,7 @@ function updateTaxBandTable(breakdown) {
     `;
     
     if (band.name.includes('Personal Allowance')) {
-      row.style.backgroundColor = 'rgba(16, 185, 129, 0.1)';
+      row.style.backgroundColor = 'rgba(95, 179, 168, 0.2)';
     }
   });
 }

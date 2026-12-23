@@ -35,7 +35,7 @@
 }
 
 .post-intro {
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+  background: var(--bg-tertiary);
   padding: 1.5rem;
   border-radius: var(--radius-md);
   margin-bottom: 2rem;
@@ -48,7 +48,7 @@
 
 /* CTA Boxes */
 .cta-box {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--bg-accent);
   color: white;
   padding: 2rem;
   border-radius: var(--radius-lg);
@@ -70,7 +70,7 @@
 .cta-button {
   display: inline-block;
   background: white;
-  color: #6366F1;
+  color: var(--primary);
   font-weight: 700;
   padding: 1rem 2rem;
   border-radius: var(--radius-md);
@@ -92,7 +92,7 @@
 }
 
 .cta-box.secondary {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: var(--bg-success);
 }
 
 .cta-box.final {
@@ -132,7 +132,7 @@
 }
 
 .comparison-table tr.highlight {
-  background: rgba(251, 191, 36, 0.15);
+  background: #fff0d9;
 }
 
 .table-note {
@@ -168,7 +168,7 @@
 }
 
 .scenario-result {
-  background: var(--bg-card, #16161F);
+  background: var(--bg-card);
   padding: 1rem;
   border-radius: var(--radius-sm);
 }
@@ -193,14 +193,14 @@
 .scenario-tip {
   margin-top: 1rem;
   padding: 1rem;
-  background: rgba(96, 165, 250, 0.15);
+  background: #d9efec;
   border-radius: var(--radius-sm);
   font-size: 0.95rem;
 }
 
 /* Insight Boxes */
 .insight-box {
-  background: rgba(251, 191, 36, 0.15);
+  background: #fff0d9;
   padding: 1.5rem;
   border-radius: var(--radius-md);
   border-left: 4px solid var(--warning-color);
@@ -283,7 +283,7 @@
 }
 
 .faq-question:hover {
-  background: var(--border, #27272A);
+  background: var(--border);
 }
 
 .faq-question::after {
@@ -519,7 +519,7 @@
 
 /* Blog Hero Section */
 .blog-hero {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--bg-accent);
   color: white;
   padding: 4rem 1rem;
   text-align: center;
@@ -694,18 +694,18 @@
 }
 
 .blog-category.mortgage {
-  background: rgba(52, 211, 153, 0.15);
-  color: #6EE7B7;
+  background: #e0f3eb;
+  color: #0a5c43;
 }
 
 .blog-category.tax {
-  background: rgba(96, 165, 250, 0.15);
-  color: #93C5FD;
+  background: #d9efec;
+  color: var(--primary);
 }
 
 .blog-category.property {
-  background: rgba(251, 191, 36, 0.15);
-  color: #FCD34D;
+  background: #fff0d9;
+  color: #7a4a00;
 }
 
 .blog-date {
@@ -842,7 +842,7 @@
 }
 
 .blog-cta-content {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--bg-accent);
   padding: 3rem 2rem;
   border-radius: var(--radius-lg);
   color: white;
@@ -863,7 +863,7 @@
 .cta-button-large {
   display: inline-block;
   background: white;
-  color: #6366F1;
+  color: var(--primary);
   padding: 1rem 2.5rem;
   border-radius: var(--radius-md);
   font-weight: 700;
@@ -880,20 +880,20 @@
 
 
 /* ============================================================
-   DARK THEME EXPLICIT OVERRIDES
-   Ensure all text is visible on dark backgrounds
+   TEXT COLOUR OVERRIDES
+   Keep text readable on every background
    ============================================================ */
 
 .blog-post,
 .blog-content {
-  color: var(--text-primary, #FFFFFF);
+  color: var(--text-primary);
 }
 
 .blog-post p,
 .blog-post li,
 .blog-post span,
 .blog-post td {
-  color: var(--text-secondary, #B4B4BC);
+  color: var(--text-secondary);
 }
 
 .blog-post h1,
@@ -902,87 +902,87 @@
 .blog-post h4,
 .blog-post strong,
 .blog-post th {
-  color: var(--text-primary, #FFFFFF);
+  color: var(--text-primary);
 }
 
 .blog-post a {
-  color: var(--primary-color, #818CF8);
+  color: var(--primary-color);
 }
 
 /* Scenario sections */
 .example-scenario {
-  color: var(--text-primary, #FFFFFF);
+  color: var(--text-primary);
 }
 
 .scenario-input {
-  color: var(--text-secondary, #B4B4BC);
+  color: var(--text-secondary);
 }
 
 .scenario-input strong {
-  color: var(--text-primary, #FFFFFF);
+  color: var(--text-primary);
 }
 
 .scenario-result {
-  background: var(--bg-elevated, #1E1E2A) !important;
-  border: 1px solid var(--border, #27272A);
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border);
 }
 
 .result-item {
-  color: var(--text-secondary, #B4B4BC);
-  border-bottom-color: var(--border, #27272A);
+  color: var(--text-secondary);
+  border-bottom-color: var(--border);
 }
 
 .result-item .label {
-  color: var(--text-secondary, #B4B4BC);
+  color: var(--text-secondary);
 }
 
 .result-item .value {
-  color: var(--text-primary, #FFFFFF);
+  color: var(--text-primary);
   font-weight: 600;
 }
 
 .result-item.highlight .label,
 .result-item.highlight .value {
-  color: var(--primary, #818CF8);
+  color: var(--primary);
 }
 
 .scenario-tip {
-  color: var(--text-primary, #FFFFFF);
+  color: var(--text-primary);
 }
 
 /* Calculation boxes */
 .calculation-box {
-  color: var(--text-primary, #FFFFFF);
-  border-color: var(--border, #27272A);
+  color: var(--text-primary);
+  border-color: var(--border);
 }
 
 .calculation-box p,
 .calculation-box li {
-  color: var(--text-secondary, #B4B4BC);
+  color: var(--text-secondary);
 }
 
 /* Comparison tables */
 .comparison-table table {
-  background: var(--bg-card, #16161F) !important;
+  background: var(--bg-card) !important;
 }
 
 .comparison-table th {
-  background: var(--bg-tertiary, #1A1A25);
-  color: var(--text-primary, #FFFFFF);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
 }
 
 .comparison-table td {
-  color: var(--text-secondary, #B4B4BC);
-  border-bottom-color: var(--border, #27272A);
+  color: var(--text-secondary);
+  border-bottom-color: var(--border);
 }
 
 /* Insight boxes */
 .insight-box {
-  color: var(--text-primary, #FFFFFF);
+  color: var(--text-primary);
 }
 
 .insight-box p {
-  color: var(--text-secondary, #B4B4BC);
+  color: var(--text-secondary);
 }
 
 /* CTA boxes */
@@ -990,81 +990,81 @@
 
 /* Mistake cards */
 .mistake-card {
-  color: var(--text-primary, #FFFFFF);
+  color: var(--text-primary);
 }
 
 .mistake-content p {
-  color: var(--text-secondary, #B4B4BC);
+  color: var(--text-secondary);
 }
 
 /* FAQ sections */
 .faq-question {
-  color: var(--text-primary, #FFFFFF);
+  color: var(--text-primary);
 }
 
 .faq-answer,
 .faq-answer p {
-  color: var(--text-secondary, #B4B4BC);
+  color: var(--text-secondary);
 }
 
 /* Post intro */
 .post-intro {
-  color: var(--text-primary, #FFFFFF);
+  color: var(--text-primary);
 }
 
 /* Numbered strategy cards */
 .strategy-card,
 .numbered-card {
-  color: var(--text-primary, #FFFFFF);
+  color: var(--text-primary);
 }
 
 .strategy-card p,
 .numbered-card p {
-  color: var(--text-secondary, #B4B4BC);
+  color: var(--text-secondary);
 }
 
 /* Related tools */
 .related-tool {
-  color: var(--text-primary, #FFFFFF);
+  color: var(--text-primary);
 }
 
 .related-tool p {
-  color: var(--text-secondary, #B4B4BC);
+  color: var(--text-secondary);
 }
 
 /* Breadcrumb */
 .breadcrumb,
 .breadcrumb a {
-  color: var(--text-secondary, #B4B4BC);
+  color: var(--text-secondary);
 }
 
 .breadcrumb a:hover {
-  color: var(--primary, #818CF8);
+  color: var(--primary);
 }
 
 /* Post meta */
 .post-meta span {
-  color: var(--text-muted, #9CA3AF);
+  color: var(--text-muted);
 }
 
 /* Disclaimer */
 .post-footer p,
 .disclaimer p {
-  color: var(--text-secondary, #B4B4BC);
+  color: var(--text-secondary);
 }
 
 /* Table note */
 .table-note {
-  color: var(--text-muted, #9CA3AF);
+  color: var(--text-muted);
 }
 
 /* ============================================================
-   BULLETPROOF DARK THEME OVERRIDES
+   TEXT COLOUR OVERRIDES
    ============================================================ */
 
 /* Share Buttons - solid filled, white text */
 a.share-btn {
-  color: #FFFFFF !important;
+  color: #ffffff !important;
   font-weight: 600 !important;
   border: none !important;
   padding: 0.75rem 1.5rem !important;
@@ -1085,15 +1085,15 @@ a.share-btn.facebook {
 /* Post footer */
 .post-footer h4,
 .post-share h4 {
-  color: #FFFFFF !important;
+  color: var(--text-primary) !important;
 }
 
 .post-footer strong {
-  color: #FFFFFF !important;
+  color: var(--text-primary) !important;
 }
 
 .post-info p {
-  color: #B4B4BC !important;
+  color: var(--text-secondary) !important;
 }
 
 /* CTA subtext on gradient backgrounds */
@@ -1103,25 +1103,41 @@ a.share-btn.facebook {
 
 /* FAQ in blog posts */
 .faq-question {
-  color: #FFFFFF !important;
-  background: #1A1A25 !important;
-  border: 1px solid #27272A !important;
+  color: var(--text-primary) !important;
+  background: var(--bg-tertiary) !important;
+  border: 1px solid var(--border) !important;
 }
 
 .faq-question:hover {
-  border-color: #818CF8 !important;
+  border-color: var(--primary) !important;
 }
 
 .faq-answer,
 .faq-answer p {
-  color: #B4B4BC !important;
+  color: var(--text-secondary) !important;
 }
 
 .faq-answer strong {
-  color: #FFFFFF !important;
+  color: var(--text-primary) !important;
 }
 
 .faq-answer ul,
 .faq-answer li {
-  color: #B4B4BC !important;
+  color: var(--text-secondary) !important;
+}
+
+/* CTA boxes sit on solid colour, so their text stays white */
+.blog-post .cta-box h2,
+.blog-post .cta-box h3,
+.blog-post .cta-box p,
+.blog-post .cta-box strong {
+  color: #ffffff;
+}
+
+.blog-post .cta-box a.cta-button {
+  color: var(--primary);
+}
+
+.blog-post a:not(.cta-button):not(.share-btn):not(.tool-card) {
+  text-decoration: underline;
 }

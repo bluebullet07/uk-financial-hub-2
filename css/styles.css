@@ -1,66 +1,69 @@
 /* ==========================================================================
-   UK FINANCIAL HUB - DARK MODERN THEME
-   Complete CSS Overhaul - Premium Finance App Design
-   Version: 2.0
-   Last Updated: February 2026
+   UK FINANCIAL HUB - LIGHT THEME
+   White and teal, with a coral accent
+   Version: 3.0
+   Last Updated: December 2026
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 /* ==========================================================================
-   CSS VARIABLES - Dark Theme Color System
+   CSS VARIABLES - Colour System
    ========================================================================== */
 
 :root {
-  /* Background Colors - Layered Dark System */
-  --bg-primary: #0A0A0F;
-  --bg-secondary: #12121A;
-  --bg-tertiary: #1A1A25;
-  --bg-card: #16161F;
-  --bg-elevated: #1E1E2A;
-  --bg-input: #1A1A25;
+  color-scheme: light;
+  --accent: #ff6f52;
+  --font-serif: 'Libre Caslon Text', Georgia, serif;
+  /* Background Colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f2f7f6;
+  --bg-tertiary: #eef5f4;
+  --bg-card: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-input: #ffffff;
   
   /* Accent Gradients */
-  --bg-accent: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --bg-accent-hover: linear-gradient(135deg, #7c8ff5 0%, #8b5cb8 100%);
-  --bg-success: linear-gradient(135deg, #10B981 0%, #059669 100%);
-  --bg-warning: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
-  --bg-error: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  --bg-accent: #0b5d63;
+  --bg-accent-hover: #084a4f;
+  --bg-success: #0a6e4f;
+  --bg-warning: #b45309;
+  --bg-error: #b42318;
   
   /* Text Colors */
-  --text-primary: #FFFFFF;
-  --text-secondary: #B4B4BC;
-  --text-muted: #9CA3AF;
-  --text-inverse: #0A0A0F;
+  --text-primary: #14161a;
+  --text-secondary: #434c52;
+  --text-muted: #5a656b;
+  --text-inverse: #ffffff;
   
   /* Brand Colors */
-  --primary: #818CF8;
-  --primary-dark: #6366F1;
-  --primary-light: #A5B4FC;
-  --primary-rgb: 129, 140, 248;
+  --primary: #0b5d63;
+  --primary-dark: #084a4f;
+  --primary-light: #0e7a82;
+  --primary-rgb: 11, 93, 99;
   
   /* Semantic Colors */
-  --success: #34D399;
-  --success-light: #6EE7B7;
-  --warning: #FBBF24;
-  --warning-light: #FCD34D;
-  --error: #F87171;
-  --error-light: #FCA5A5;
-  --info: #60A5FA;
+  --success: #0a6e4f;
+  --success-light: #b7ecd6;
+  --warning: #8a5300;
+  --warning-light: #b45309;
+  --error: #b42318;
+  --error-light: #d9483a;
+  --info: #1d5fa8;
   
   /* Border Colors */
-  --border: #27272A;
-  --border-light: #3F3F46;
-  --border-focus: rgba(129, 140, 248, 0.5);
+  --border: #d5dcdc;
+  --border-light: #aebcbc;
+  --border-focus: rgba(11, 93, 99, 0.5);
   
   /* Shadow System */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
-  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 60px rgba(129, 140, 248, 0.15);
-  --shadow-glow-success: 0 0 40px rgba(52, 211, 153, 0.2);
-  --shadow-glow-primary: 0 4px 20px rgba(99, 102, 241, 0.4);
+  --shadow-sm: 0 1px 2px rgba(20, 22, 26, 0.06);
+  --shadow-md: 0 2px 8px rgba(20, 22, 26, 0.08);
+  --shadow-lg: none;
+  --shadow-xl: 0 12px 32px rgba(20, 22, 26, 0.16);
+  --shadow-glow: none;
+  --shadow-glow-success: none;
+  --shadow-glow-primary: none;
   
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -68,9 +71,9 @@
   
   /* Spacing & Radius */
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
   --radius-full: 9999px;
   
   /* Transitions */
@@ -79,14 +82,14 @@
   --transition-slow: 300ms ease;
 
   /* Legacy Variable Aliases (for blog.css, mortgage-enhanced.css compatibility) */
-  --bg-white: #16161F;
-  --bg-light: #1A1A25;
-  --border-color: #27272A;
-  --primary-color: #818CF8;
-  --secondary-color: #6366F1;
-  --error-color: #F87171;
-  --success-color: #34D399;
-  --warning-color: #FBBF24;
+  --bg-white: #ffffff;
+  --bg-light: #eef5f4;
+  --border-color: #d5dcdc;
+  --primary-color: #0b5d63;
+  --secondary-color: #084a4f;
+  --error-color: #b42318;
+  --success-color: #0a6e4f;
+  --warning-color: #8a5300;
   --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --transition: all 0.2s ease;
 
@@ -123,21 +126,6 @@ body {
   min-height: 100vh;
 }
 
-/* Subtle ambient background */
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: 
-    radial-gradient(ellipse at 20% 20%, rgba(129, 140, 248, 0.06) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 80%, rgba(118, 75, 162, 0.04) 0%, transparent 50%);
-  pointer-events: none;
-  z-index: -1;
-}
-
 /* ==========================================================================
    TYPOGRAPHY
    ========================================================================== */
@@ -150,9 +138,14 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
+h1, h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
 h1 {
   font-size: 2.5rem;
-  font-weight: 800;
 }
 
 h2 {
@@ -192,9 +185,7 @@ strong, b {
    ========================================================================== */
 
 .header {
-  background: rgba(10, 10, 15, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: var(--bg-primary);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
@@ -211,9 +202,9 @@ strong, b {
 }
 
 .logo {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -222,22 +213,16 @@ strong, b {
 }
 
 .logo:hover {
-  opacity: 0.9;
-  color: var(--text-primary);
+  color: var(--primary-dark);
 }
 
 .logo-icon,
 .logo::before {
-  content: '💷';
-  width: 40px;
-  height: 40px;
-  background: var(--bg-accent);
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-  box-shadow: var(--shadow-glow-primary);
+  content: '';
+  width: 32px;
+  height: 32px;
+  flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='7' fill='%230b5d63'/%3E%3Cpath fill='%23fff' d='M6 6h18v9H6z'/%3E%3Cpath fill='%23ff6f52' d='M6 17h11v7H6z'/%3E%3Cpath fill='%23ffc9b8' d='M19 17h5v7h-5z'/%3E%3C/svg%3E") center / contain;
 }
 
 /* Navigation Menu */
@@ -332,6 +317,12 @@ strong, b {
   overflow: hidden;
 }
 
+/* The last menu opens leftwards so it never runs off the screen */
+.dropdown:nth-last-child(2) .dropdown-menu {
+  left: auto;
+  right: 0;
+}
+
 .dropdown:hover .dropdown-menu {
   opacity: 1;
   visibility: visible;
@@ -408,13 +399,7 @@ strong, b {
 
 .calculator-header h1 {
   font-size: 3rem;
-  font-weight: 800;
   margin-bottom: 1rem;
-  letter-spacing: -0.03em;
-  background: linear-gradient(135deg, #FFFFFF 0%, #A1A1AA 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 .calculator-header p {
@@ -637,13 +622,11 @@ input[type="range"]::-webkit-slider-thumb {
   background: var(--primary);
   border-radius: 50%;
   cursor: pointer;
-  box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.5);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 input[type="range"]::-webkit-slider-thumb:hover {
   transform: scale(1.15);
-  box-shadow: 0 0 30px rgba(var(--primary-rgb), 0.7);
 }
 
 input[type="range"]::-moz-range-thumb {
@@ -653,7 +636,6 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 50%;
   cursor: pointer;
   border: none;
-  box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.5);
 }
 
 /* Checkbox */
@@ -691,25 +673,8 @@ input[type="checkbox"] {
 .result-card.highlight {
   background: var(--bg-accent);
   border: none;
-  box-shadow: var(--shadow-glow), 0 8px 32px rgba(99, 102, 241, 0.3);
   position: relative;
   overflow: hidden;
-}
-
-.result-card.highlight::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
-  animation: shine 3s ease-in-out infinite;
-}
-
-@keyframes shine {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
 }
 
 .result-card.highlight .result-label,
@@ -814,12 +779,11 @@ input[type="checkbox"] {
 .btn-primary {
   background: var(--bg-accent);
   color: white;
-  box-shadow: var(--shadow-glow-primary);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+  background: var(--bg-accent-hover);
+  color: white;
 }
 
 .btn-secondary {
@@ -842,7 +806,6 @@ input[type="checkbox"] {
 
 .btn-success:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(16, 185, 129, 0.5);
 }
 
 .btn-full {
@@ -894,7 +857,6 @@ input[type="checkbox"] {
 .chart-tab.active {
   background: var(--bg-accent);
   color: white;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
 }
 
 .chart-container {
@@ -988,8 +950,7 @@ input[type="checkbox"] {
 }
 
 .info-section h2 {
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-size: 1.75rem;
   margin-bottom: 1rem;
 }
 
@@ -1032,7 +993,7 @@ input[type="checkbox"] {
    ========================================================================== */
 
 .disclaimer {
-  background: rgba(251, 191, 36, 0.1);
+  background: #fff5e6;
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   margin-top: 2rem;
@@ -1659,5 +1620,22 @@ table tbody tr:last-child td {
   .info-section {
     box-shadow: none;
     border: 1px solid #ddd;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

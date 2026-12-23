@@ -1,6 +1,5 @@
 /* ==========================================================================
-   DROPDOWN NAVIGATION - Dark Theme
-   Works with styles-dark.css
+   DROPDOWN NAVIGATION
    ========================================================================== */
 
 /* Desktop Dropdown Hover Effects */
@@ -51,7 +50,7 @@
 
 /* Active page highlight */
 .dropdown-menu li a.active {
-  background: rgba(129, 140, 248, 0.15);
+  background: var(--bg-tertiary);
   color: var(--primary);
 }
 

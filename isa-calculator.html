@@ -20,7 +20,7 @@
     <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/mortgage-enhanced.css">
@@ -634,15 +634,15 @@
             {
               label: 'Total Value',
               data: balances,
-              borderColor: '#4361ee',
-              backgroundColor: 'rgba(67, 97, 238, 0.1)',
+              borderColor: '#0b5d63',
+              backgroundColor: 'rgba(11, 93, 99, 0.1)',
               fill: true,
               tension: 0.3
             },
             {
               label: 'Contributions',
               data: contributions,
-              borderColor: '#10b981',
+              borderColor: '#5fb3a8',
               backgroundColor: 'transparent',
               borderDash: [5, 5],
               tension: 0.3
@@ -655,7 +655,7 @@
           plugins: {
             legend: {
               position: 'bottom',
-              labels: { color: '#B4B4BC' }
+              labels: { color: '#434c52' }
             },
             tooltip: {
               callbacks: {
@@ -666,12 +666,12 @@
             }
           },
           scales: {
-            x: { ticks: { color: '#B4B4BC' }, grid: { color: '#27272a' } },
+            x: { ticks: { color: '#434c52' }, grid: { color: '#d5dcdc' } },
             y: {
               beginAtZero: true,
-              grid: { color: '#27272a' },
+              grid: { color: '#d5dcdc' },
               ticks: {
-                color: '#B4B4BC',
+                color: '#434c52',
                 callback: function(value) {
                   if (value >= 1000000) {
                     return '£' + (value / 1000000).toFixed(1) + 'M';
@@ -701,7 +701,7 @@
           labels: ['Contributions', 'Interest Earned'],
           datasets: [{
             data: [contributions, interest],
-            backgroundColor: ['#818CF8', '#34D399'],
+            backgroundColor: ['#5fb3a8', '#0a6e4f'],
             borderWidth: 0
           }]
         },
@@ -711,7 +711,7 @@
           plugins: {
             legend: {
               position: 'bottom',
-              labels: { color: '#B4B4BC' }
+              labels: { color: '#434c52' }
             },
             tooltip: {
               callbacks: {

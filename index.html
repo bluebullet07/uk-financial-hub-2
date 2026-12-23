@@ -34,10 +34,11 @@
     <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/dropdown-nav.css">
+  <link rel="stylesheet" href="css/home.css">
   <!-- Schema.org markup -->
   <script type="application/ld+json">
   {
@@ -69,7 +70,7 @@
   </script>
 </head>
 
-<body>
+<body class="home">
   <!-- Header -->
   <!-- 
   DROPDOWN NAVIGATION - Replace existing <header> in ALL pages
@@ -141,12 +142,41 @@
 
   <!-- Main Content -->
   <main>
-    <!-- Hero Section -->
-    <section class="hero">
+    <!-- Hero Section with quick calculator -->
+    <section class="home-hero">
       <div class="container">
-        <h1>UK Financial Calculators</h1>
-        <p>Professional financial tools for UK residents. Calculate mortgages, tax, investments and more with our free, easy-to-use calculators. Updated for 2026/27.</p>
+        <div class="home-hero-top">
+          <div>
+            <h1>UK Financial Calculators</h1>
+            <p>Professional financial tools for UK residents. Calculate mortgages, tax, investments and more with our free, easy-to-use calculators. Updated for 2026/27.</p>
+          </div>
+          <div>
+            <div class="quick-tabs">
+              <button type="button" data-mode="salary" aria-pressed="true">My salary</button>
+              <button type="button" data-mode="selfEmployed" aria-pressed="false">Self-employed</button>
+              <button type="button" data-mode="home" aria-pressed="false">Buying a home</button>
+            </div>
+            <div class="quick-fields" data-mode="salary">
+              <label>Salary a year (£)<input type="number" id="quickSalary" inputmode="numeric" min="0" step="1000" value="38000"></label>
+              <label>Where you live<select id="quickRegion"><option value="england">England, Wales or NI</option><option value="scotland">Scotland</option></select></label>
+            </div>
+            <div class="quick-fields" data-mode="selfEmployed" hidden>
+              <label>Turnover a year (£)<input type="number" id="quickTurnover" inputmode="numeric" min="0" step="1000" value="38000"></label>
+              <label>Expenses (£)<input type="number" id="quickExpenses" inputmode="numeric" min="0" step="500" value="12000"></label>
+            </div>
+            <div class="quick-fields" data-mode="home" hidden>
+              <label>Property price (£)<input type="number" id="quickPrice" inputmode="numeric" min="0" step="5000" value="300000"></label>
+              <label>You are<select id="quickBuyer"><option value="standard">Moving home</option><option value="firstTime">A first-time buyer</option><option value="additional">Buying an extra property</option></select></label>
+            </div>
+          </div>
+        </div>
+        <div class="quick-result" aria-live="polite">
+          <div><b id="quickLabel">You take home each month</b><output id="quickAnswer">£2,573</output></div>
+          <a id="quickLink" href="income-tax-calculator.html">Add pension or student loan</a>
+        </div>
       </div>
+      <div class="quick-strip" id="quickStrip" aria-hidden="true"></div>
+      <div class="quick-key"><div class="container" id="quickKey"></div></div>
     </section>
 
     <!-- Calculator Grid -->
@@ -245,6 +275,22 @@
       </div>
     </section>
 
+    <!-- Making Tax Digital guide -->
+    <section class="home-mtd">
+      <div class="container">
+        <div>
+          <h2>Making Tax Digital: are you next?</h2>
+          <p>From 6 April 2027, sole traders and landlords with more than £30,000 of income before expenses must keep digital records and send HMRC an update every quarter.</p>
+          <a class="btn btn-primary" href="making-tax-digital-software-guide-2027.html">Read the guide</a>
+        </div>
+        <ol>
+          <li><strong>Over £50,000</strong><span>Started April 2026</span></li>
+          <li class="next"><strong>Over £30,000</strong><span>Starts April 2027</span></li>
+          <li><strong>Over £20,000</strong><span>Starts April 2028</span></li>
+        </ol>
+      </div>
+    </section>
+
     <!-- Info Section -->
     <section class="container">
       <div class="info-section">
@@ -317,5 +363,6 @@
   </footer>
 
   <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

@@ -128,7 +128,7 @@ function updateSDLTBreakdownChart(price, breakdown) {
       labels: labels,
       datasets: [{
         data: data,
-        backgroundColor: ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b', '#ef4444'],
+        backgroundColor: ['#5fb3a8', '#ff6f52', '#ffb09c', '#f2b880', '#d9483a'],
         borderWidth: 0
       }]
     },
@@ -136,7 +136,7 @@ function updateSDLTBreakdownChart(price, breakdown) {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { position: 'bottom', labels: { padding: 15, font: { size: 11 }, color: '#B4B4BC' } },
+        legend: { position: 'bottom', labels: { padding: 15, font: { size: 11 }, color: '#434c52' } },
         tooltip: {
           callbacks: {
             label: function(context) {
@@ -162,7 +162,7 @@ function updateSDLTComparisonChart(ftb, standard, additional) {
       datasets: [{
         label: 'Stamp Duty',
         data: [ftb, standard, additional],
-        backgroundColor: ['#10b981', '#3b82f6', '#ef4444'],
+        backgroundColor: ['#5fb3a8', '#ff6f52', '#d9483a'],
         borderWidth: 0
       }]
     },
@@ -180,12 +180,12 @@ function updateSDLTComparisonChart(ftb, standard, additional) {
         }
       },
       scales: {
-        x: { ticks: { color: '#B4B4BC' }, grid: { color: '#27272a' } },
+        x: { ticks: { color: '#434c52' }, grid: { color: '#d5dcdc' } },
         y: {
           beginAtZero: true,
-          grid: { color: '#27272a' },
+          grid: { color: '#d5dcdc' },
           ticks: {
-            color: '#B4B4BC',
+            color: '#434c52',
             callback: function(value) {
               return '£' + (value / 1000).toFixed(0) + 'k';
             }

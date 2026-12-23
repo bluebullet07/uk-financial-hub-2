@@ -20,7 +20,7 @@
     <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/mortgage-enhanced.css">
@@ -260,7 +260,7 @@
           </div>
 
           <!-- Total Tax Card -->
-          <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1.25rem; border-radius: 12px; margin: 1.5rem 0;">
+          <div style="background: var(--bg-accent); color: white; padding: 1.25rem; border-radius: 12px; margin: 1.5rem 0;">
             <div style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">Total Tax & NI</div>
             <div style="font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem;" id="totalTax">£0</div>
             <div style="font-size: 0.875rem; opacity: 0.9;">
@@ -602,10 +602,10 @@
       if (breakdownChart) breakdownChart.destroy();
       
       const slices = [
-        { label: 'Take-Home', value: takeHome, color: '#10b981' },
-        { label: 'Income Tax', value: incomeTax, color: '#3b82f6' },
-        { label: 'Class 4 NI', value: class4, color: '#f59e0b' },
-        { label: 'Student Loan', value: studentLoan, color: '#ef4444' }
+        { label: 'Take-Home', value: takeHome, color: '#5fb3a8' },
+        { label: 'Income Tax', value: incomeTax, color: '#ff6f52' },
+        { label: 'Class 4 NI', value: class4, color: '#f2b880' },
+        { label: 'Student Loan', value: studentLoan, color: '#d9483a' }
       ].filter(slice => slice.value > 0);
 
       breakdownChart = new Chart(breakdownCtx, {
@@ -650,7 +650,7 @@
           datasets: [{
             label: '£ per month',
             data: [monthlyTakeHome, monthlyTax],
-            backgroundColor: ['#10b981', '#3b82f6']
+            backgroundColor: ['#5fb3a8', '#ff6f52']
           }]
         },
         options: {

@@ -48,7 +48,7 @@
 }
 
 .savings-highlight {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: var(--bg-success);
   color: white;
   padding: 1.5rem;
   border-radius: var(--radius-md);
@@ -85,7 +85,7 @@
 }
 
 .saving-value.green {
-  color: var(--success-light, #6EE7B7);
+  color: var(--success-light);
 }
 
 /* Chart Tabs */
@@ -174,7 +174,7 @@
 }
 
 .schedule-table .highlight-row {
-  background-color: rgba(251, 191, 36, 0.15) !important;
+  background-color: #fff0d9 !important;
   font-weight: 600;
 }
 
@@ -210,7 +210,7 @@
 
 .jargon-card.active {
   border-color: var(--primary-color);
-  background-color: var(--bg-card, #16161F);
+  background-color: var(--bg-card);
 }
 
 .jargon-term {
@@ -536,44 +536,44 @@
 
 
 /* ============================================================
-   DARK THEME: Jargon Card Overrides
+   Jargon Card Overrides
    ============================================================ */
 
 .jargon-buster-section {
-  background-color: #16161F !important;
-  border: 1px solid #27272A;
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border);
 }
 
 .jargon-card {
-  background-color: #1A1A25 !important;
-  border-color: #27272A !important;
+  background-color: var(--bg-tertiary) !important;
+  border-color: var(--border) !important;
 }
 
 .jargon-card:hover {
-  border-color: #818CF8 !important;
+  border-color: var(--primary) !important;
 }
 
 .jargon-card.active {
-  background-color: #1E1E2A !important;
-  border-color: #818CF8 !important;
+  background-color: var(--bg-elevated) !important;
+  border-color: var(--primary) !important;
 }
 
 .jargon-title {
-  color: #FFFFFF !important;
+  color: var(--text-primary) !important;
 }
 
 .jargon-toggle {
-  color: #818CF8 !important;
+  color: var(--primary) !important;
 }
 
 .jargon-definition {
-  color: #B4B4BC !important;
+  color: var(--text-secondary) !important;
 }
 
 .jargon-definition strong {
-  color: #FFFFFF !important;
+  color: var(--text-primary) !important;
 }
 
 .jargon-card.active .jargon-definition {
-  border-top-color: #27272A !important;
+  border-top-color: var(--border) !important;
 }

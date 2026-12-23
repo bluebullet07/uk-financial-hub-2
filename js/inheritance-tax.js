@@ -232,23 +232,23 @@ function updateCharts(data) {
   if (data.beneficiariesReceive > 0) {
     chartLabels.push('Beneficiaries Receive');
     chartData.push(data.beneficiariesReceive);
-    chartColors.push('#10b981');
+    chartColors.push('#5fb3a8');
   }
   if (data.totalIHT > 0) {
     chartLabels.push('Inheritance Tax (IHT)');
     chartData.push(data.totalIHT);
-    chartColors.push('#ef4444');
+    chartColors.push('#d9483a');
   }
   if (data.charitableDeduction > 0) {
     chartLabels.push('Charitable Donations');
     chartData.push(data.charitableDeduction);
-    chartColors.push('#8b5cf6');
+    chartColors.push('#ffb09c');
   }
 
   if (chartData.length === 0) {
     chartLabels.push('Full Estate (Tax-Free)');
     chartData.push(data.netEstate || 1);
-    chartColors.push('#10b981');
+    chartColors.push('#5fb3a8');
   }
 
   ihtBreakdownChart = new Chart(ctx1, {
@@ -265,7 +265,7 @@ function updateCharts(data) {
       responsive: true,
       maintainAspectRatio: true,
       plugins: {
-        legend: { position: 'bottom', labels: { padding: 15, font: { size: 11 }, color: '#B4B4BC' } },
+        legend: { position: 'bottom', labels: { padding: 15, font: { size: 11 }, color: '#434c52' } },
         tooltip: {
           callbacks: {
             label: function(context) {
@@ -296,7 +296,7 @@ function updateCharts(data) {
       datasets: [{
         label: 'IHT Bill',
         data: [Math.max(0, singleIHT), Math.max(0, singleWithRNRB), Math.max(0, widowedWithRNRB)],
-        backgroundColor: ['#ef4444', '#f59e0b', '#10b981'],
+        backgroundColor: ['#d9483a', '#f2b880', '#5fb3a8'],
         borderWidth: 0
       }]
     },
@@ -317,13 +317,13 @@ function updateCharts(data) {
         y: {
           beginAtZero: true,
           ticks: {
-            color: '#9CA3AF',
+            color: '#5a656b',
             callback: function(value) { return '£' + (value / 1000).toFixed(0) + 'k'; }
           },
-          grid: { color: '#27272a' }
+          grid: { color: '#d5dcdc' }
         },
         x: {
-          ticks: { color: '#B4B4BC', font: { size: 11 } },
+          ticks: { color: '#434c52', font: { size: 11 } },
           grid: { display: false }
         }
       }

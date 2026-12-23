@@ -300,7 +300,7 @@ function updateBreakdownChart(schedule) {
       labels: ['Principal', 'Total Interest'],
       datasets: [{
         data: [principal, totalInterest],
-        backgroundColor: ['#2563eb', '#10b981'],
+        backgroundColor: ['#0b5d63', '#5fb3a8'],
         borderWidth: 0
       }]
     },
@@ -356,8 +356,8 @@ function updateTimelineChart(schedule, overpaymentSchedule) {
   const datasets = [{
     label: 'Remaining Balance',
     data: yearlyData.map(d => d.balance),
-    borderColor: '#2563eb',
-    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+    borderColor: '#0b5d63',
+    backgroundColor: 'rgba(11, 93, 99, 0.1)',
     fill: true,
     tension: 0.4,
     yAxisID: 'y'
@@ -381,8 +381,8 @@ function updateTimelineChart(schedule, overpaymentSchedule) {
     datasets.push({
       label: 'With Overpayments',
       data: overpaymentYearlyData.map(d => d.balance),
-      borderColor: '#10b981',
-      backgroundColor: 'rgba(16, 185, 129, 0.1)',
+      borderColor: '#5fb3a8',
+      backgroundColor: 'rgba(95, 179, 168, 0.2)',
       fill: true,
       tension: 0.4,
       yAxisID: 'y',
@@ -423,9 +423,9 @@ function updateTimelineChart(schedule, overpaymentSchedule) {
         y: {
           type: 'linear',
           position: 'left',
-          grid: { color: '#27272a' },
+          grid: { color: '#d5dcdc' },
           ticks: {
-            color: '#B4B4BC',
+            color: '#434c52',
             callback: function(value) {
               return '£' + (value / 1000).toFixed(0) + 'k';
             }
