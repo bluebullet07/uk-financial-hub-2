@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const pounds = value => '£' + Math.round(value).toLocaleString('en-GB');
 
   // Examples used by the tiles, stated on the page
-  const MORTGAGE = { rate: 4.5, years: 25 };
+  const MORTGAGE = { rate: 5.5, years: 25 };
   const SAVINGS = { rate: 5, years: 20 };
 
   const sumBands = (total, bands) => bands.reduce((sum, band) =>

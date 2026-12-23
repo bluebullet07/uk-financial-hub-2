@@ -288,32 +288,98 @@ function createChart(canvasId, config) {
 }
 
 /* ==========================================================================
-   UK Tax Data 2026/27 (source: GOV.UK, checked December 2026)
+   UK Tax Data (sources: GOV.UK and gov.scot, checked December 2026)
    ========================================================================== */
 
-const UK_TAX_BANDS = {
-  england: {
-    personalAllowance: 12570,
-    bands: [
-      { min: 0, max: 12570, rate: 0, name: 'Personal Allowance' },
-      { min: 12570, max: 50270, rate: 0.20, name: 'Basic rate' },
-      { min: 50270, max: 125140, rate: 0.40, name: 'Higher rate' },
-      { min: 125140, max: Infinity, rate: 0.45, name: 'Additional rate' }
-    ]
+const ENGLAND_BANDS = {
+  personalAllowance: 12570,
+  bands: [
+    { min: 0, max: 12570, rate: 0, name: 'Personal Allowance' },
+    { min: 12570, max: 50270, rate: 0.20, name: 'Basic rate' },
+    { min: 50270, max: 125140, rate: 0.40, name: 'Higher rate' },
+    { min: 125140, max: Infinity, rate: 0.45, name: 'Additional rate' }
+  ]
+};
+
+// Only the top of the starter and basic bands moves between the two years
+const scotlandBands = (starterMax, basicMax) => ({
+  personalAllowance: 12570,
+  bands: [
+    { min: 0, max: 12570, rate: 0, name: 'Personal Allowance' },
+    { min: 12570, max: starterMax, rate: 0.19, name: 'Starter rate' },
+    { min: starterMax, max: basicMax, rate: 0.20, name: 'Basic rate' },
+    { min: basicMax, max: 43662, rate: 0.21, name: 'Intermediate rate' },
+    { min: 43662, max: 75000, rate: 0.42, name: 'Higher rate' },
+    { min: 75000, max: 125140, rate: 0.45, name: 'Advanced rate' },
+    { min: 125140, max: Infinity, rate: 0.48, name: 'Top rate' }
+  ]
+});
+
+/**
+ * Figures that change each 6 April, oldest year first.
+ * To add a year: add an entry here and an option to each #taxYear select.
+ */
+const TAX_YEARS = {
+  '2026/27': {
+    starts: new Date(2026, 3, 6),
+    incomeTax: { england: ENGLAND_BANDS, scotland: scotlandBands(16537, 29526) },
+    propertyUplift: { england: 0, scotland: 0 },
+    pensionsInEstate: false,
+    tradingAllowance: 1000,
+    studentLoans: {
+      plan1: { threshold: 26900, rate: 0.09 },
+      plan2: { threshold: 29385, rate: 0.09 },
+      plan4: { threshold: 33795, rate: 0.09 },
+      plan5: { threshold: 25000, rate: 0.09 },
+      postgrad: { threshold: 21000, rate: 0.06 }
+    }
   },
-  scotland: {
-    personalAllowance: 12570,
-    bands: [
-      { min: 0, max: 12570, rate: 0, name: 'Personal Allowance' },
-      { min: 12570, max: 16537, rate: 0.19, name: 'Starter rate' },
-      { min: 16537, max: 29526, rate: 0.20, name: 'Basic rate' },
-      { min: 29526, max: 43662, rate: 0.21, name: 'Intermediate rate' },
-      { min: 43662, max: 75000, rate: 0.42, name: 'Higher rate' },
-      { min: 75000, max: 125140, rate: 0.45, name: 'Advanced rate' },
-      { min: 125140, max: Infinity, rate: 0.48, name: 'Top rate' }
-    ]
+  '2027/28': {
+    starts: new Date(2027, 3, 6),
+    // Scottish bands and property rates are proposals until the Scottish Parliament approves them
+    incomeTax: { england: ENGLAND_BANDS, scotland: scotlandBands(16676, 30117) },
+    // Rental profit is taxed at the normal rate plus this
+    propertyUplift: { england: 0.04, scotland: 0.06 },
+    // Most unused pensions count towards inheritance tax
+    pensionsInEstate: true,
+    tradingAllowance: 3000,
+    studentLoans: {
+      plan1: { threshold: 28005, rate: 0.09 },
+      plan2: { threshold: 29385, rate: 0.09 },
+      plan4: { threshold: 33795, rate: 0.09 }, // not announced yet: 2026/27 figure
+      plan5: { threshold: 26025, rate: 0.09 },
+      postgrad: { threshold: 21000, rate: 0.06 }
+    }
   }
 };
+
+/**
+ * The latest tax year in TAX_YEARS that has started
+ */
+function getCurrentTaxYear(today = new Date()) {
+  const started = Object.keys(TAX_YEARS).filter(year => TAX_YEARS[year].starts <= today);
+  return started[started.length - 1] || Object.keys(TAX_YEARS)[0];
+}
+
+/**
+ * Figures for the year picked on the page, or the current year if there is no picker
+ */
+function getTaxYearData() {
+  const picker = document.getElementById('taxYear');
+  return TAX_YEARS[picker ? picker.value : getCurrentTaxYear()];
+}
+
+// Start every tax year picker on the current year, and explain the newer figures
+document.addEventListener('DOMContentLoaded', () => {
+  const picker = document.getElementById('taxYear');
+  if (!picker) return;
+  const note = document.getElementById('taxYearNote');
+  picker.addEventListener('input', () => {
+    note.hidden = picker.value === '2026/27';
+  });
+  picker.value = getCurrentTaxYear();
+  picker.dispatchEvent(new Event('input', { bubbles: true }));
+});
 
 const PERSONAL_ALLOWANCE_TAPER_START = 100000;
 const ADDITIONAL_RATE_START = 125140;
@@ -331,25 +397,17 @@ function getPersonalAllowance(income, fullAllowance = 12570) {
  * every band below the additional/top rate starts that much earlier.
  */
 function getIncomeTaxBands(income, regionKey) {
-  const { personalAllowance, bands } = UK_TAX_BANDS[regionKey];
+  const { personalAllowance, bands } = getTaxYearData().incomeTax[regionKey];
   const lost = personalAllowance - getPersonalAllowance(income, personalAllowance);
   const shift = limit => (limit === 0 || limit >= ADDITIONAL_RATE_START) ? limit : limit - lost;
   return bands.map(band => ({ ...band, min: shift(band.min), max: shift(band.max) }));
 }
 
-const STUDENT_LOAN_PLANS = {
-  plan1: { threshold: 26900, rate: 0.09 },
-  plan2: { threshold: 29385, rate: 0.09 },
-  plan4: { threshold: 33795, rate: 0.09 },
-  plan5: { threshold: 25000, rate: 0.09 },
-  postgrad: { threshold: 21000, rate: 0.06 }
-};
-
 /**
  * Yearly student loan repayment for a given income
  */
 function getStudentLoanRepayment(income, plan) {
-  const details = STUDENT_LOAN_PLANS[plan];
+  const details = getTaxYearData().studentLoans[plan];
   return details ? Math.max(0, income - details.threshold) * details.rate : 0;
 }
 
@@ -361,7 +419,7 @@ const NI_BANDS = {
       { min: 50270, max: Infinity, rate: 0.02 }
     ]
   },
-  // Self-employed. Class 2 is no longer payable, so only Class 4 applies.
+  // Same for 2026/27 and 2027/28. Self-employed: Class 2 is no longer payable, so only Class 4 applies.
   class4: [
     { min: 0, max: 12570, rate: 0 },
     { min: 12570, max: 50270, rate: 0.06 },

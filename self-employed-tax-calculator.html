@@ -142,6 +142,15 @@
           </div>
           
           <div class="form-group">
+            <label class="form-label" for="taxYear">Tax Year</label>
+            <select id="taxYear">
+              <option value="2026/27" selected>2026/27</option>
+              <option value="2027/28">2027/28</option>
+            </select>
+            <p class="text-muted" id="taxYearNote" style="margin-top: 0.5rem;" hidden>Uses rates announced by December 2026. Plan 4 uses the 2026/27 threshold because the new one is not out yet.</p>
+          </div>
+
+          <div class="form-group">
             <label class="form-label">
               <span>Annual Turnover</span>
               <span class="tooltip" data-tooltip="Your total business income before any expenses">ⓘ</span>
@@ -207,11 +216,11 @@
             <div class="form-group">
               <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
                 <input type="checkbox" id="tradingAllowance" style="width: auto; height: auto;">
-                <span>Use Trading Allowance (£1,000)</span>
-                <span class="tooltip" data-tooltip="£1,000 tax-free allowance instead of actual expenses">ⓘ</span>
+                <span>Use Trading Allowance (£<span class="trading-allowance">1,000</span>)</span>
+                <span class="tooltip" data-tooltip="A tax-free allowance instead of actual expenses">ⓘ</span>
               </label>
               <p class="text-muted" style="font-size: 0.875rem; margin-top: 0.25rem;">
-                Better when expenses < £1,000
+                Better when expenses < £<span class="trading-allowance">1,000</span>
               </p>
             </div>
 
@@ -324,7 +333,7 @@
               <span class="jargon-toggle">▼</span>
             </div>
             <div class="jargon-definition">
-              <strong>No longer charged.</strong> If your profits are £7,105 or more, it counts as paid, so you still build up your State Pension. Below that, you can choose to pay £3.65 a week (2026/27) to protect your record.
+              <strong>No longer charged.</strong> If your profits are £7,105 or more, it counts as paid, so you still build up your State Pension. Below that, you can choose to pay £3.65 a week (2026/27) to protect your record. For 2027/28 these become £7,355 and £3.80.
             </div>
           </div>
 
@@ -379,7 +388,7 @@
               <span class="jargon-toggle">▼</span>
             </div>
             <div class="jargon-definition">
-              £1,000 tax-free allowance. If turnover under £1,000, it's all tax-free. If over, choose £1,000 allowance OR actual expenses — whichever is better.
+              £1,000 tax-free allowance. If turnover under £1,000, it's all tax-free. If over, choose £1,000 allowance OR actual expenses — whichever is better. The allowance rises to £3,000 from 6 April 2027.
             </div>
           </div>
 
@@ -401,7 +410,7 @@
               <span class="jargon-toggle">▼</span>
             </div>
             <div class="jargon-definition">
-              Claim business miles at HMRC rates: <strong>55p per mile</strong> (first 10,000, from April 2026), then 25p. Motorcycles: 24p. Bicycles: 20p. Keep detailed mileage logs!
+              Claim business miles at HMRC rates: <strong>55p per mile</strong> (first 10,000, from April 2026), then 25p (35p from April 2027). Motorcycles: 24p. Bicycles: 20p. Keep detailed mileage logs!
             </div>
           </div>
         </div>
@@ -467,7 +476,6 @@
   <script src="js/common.js"></script>
   <script>
     // Tax bands, NI rates and student loan thresholds live in js/common.js
-    const TRADING_ALLOWANCE = 1000;
 
     let breakdownChart = null;
     let comparisonChart = null;
@@ -514,9 +522,13 @@
       const studentLoanPlan = document.getElementById('studentLoan').value;
 
       // The trading allowance replaces all actual expenses and deductions
+      const { tradingAllowance } = getTaxYearData();
+      document.querySelectorAll('.trading-allowance').forEach(el => {
+        el.textContent = tradingAllowance.toLocaleString('en-GB');
+      });
       let costs = expenses + additionalDeductions;
-      if (useTradingAllowance && costs < TRADING_ALLOWANCE) {
-        costs = TRADING_ALLOWANCE;
+      if (useTradingAllowance && costs < tradingAllowance) {
+        costs = tradingAllowance;
       }
 
       const profit = Math.max(0, turnover - costs);

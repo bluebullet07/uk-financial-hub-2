@@ -139,6 +139,15 @@
           </div>
 
           <div class="form-group">
+            <label class="form-label" for="taxYear">Date of Death</label>
+            <select id="taxYear">
+              <option value="2026/27" selected>Before 6 April 2027</option>
+              <option value="2027/28">From 6 April 2027</option>
+            </select>
+            <p class="text-muted" id="taxYearNote" style="margin-top: 0.5rem;" hidden>Most unused pensions now count as part of the estate. Death-in-service lump sums don't.</p>
+          </div>
+
+          <div class="form-group">
             <label class="form-label">
               <span>Property Value</span>
               <span class="tooltip" data-tooltip="Market value of your main home and any other property">ⓘ</span>
@@ -168,8 +177,8 @@
 
           <div class="form-group">
             <label class="form-label">
-              <span>Investments & Pensions</span>
-              <span class="tooltip" data-tooltip="Stocks, shares ISAs, investment funds, non-exempt pensions, crypto">ⓘ</span>
+              <span>Investments</span>
+              <span class="tooltip" data-tooltip="Stocks, shares ISAs, investment funds, crypto. Enter pensions below">ⓘ</span>
             </label>
             <div class="input-group">
               <span class="input-prefix">£</span>
@@ -177,6 +186,17 @@
             </div>
             <div class="slider-container">
               <input type="range" id="investmentsValueSlider" min="0" max="1000000" value="50000" step="5000">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pensionsValue">
+              <span>Unused Pensions</span>
+              <span class="tooltip" data-tooltip="Money left in pension pots. Only counts for deaths from 6 April 2027">ⓘ</span>
+            </label>
+            <div class="input-group">
+              <span class="input-prefix">£</span>
+              <input type="number" id="pensionsValue" class="has-prefix" value="0" min="0" max="5000000" step="5000">
             </div>
           </div>
 
@@ -455,7 +475,7 @@
               <span class="jargon-toggle">▼</span>
             </div>
             <div class="jargon-definition">
-              The legal process of administering a deceased person's estate. A <strong>Grant of Probate</strong> gives executors legal authority to deal with the estate. IHT must usually be paid <strong>before probate is granted</strong> (within 6 months of death).
+              The legal process of administering a deceased person's estate. A <strong>Grant of Probate</strong> gives executors legal authority to deal with the estate. IHT must usually be paid <strong>before probate is granted</strong> (by the end of the sixth month after the person died).
             </div>
           </div>
 
@@ -488,7 +508,7 @@
               <span class="jargon-toggle">▼</span>
             </div>
             <div class="jargon-definition">
-              IHT must be paid within <strong>6 months of death</strong>. Interest charged after that. IHT on property can be paid in 10 annual instalments. Executors are personally liable. Usually paid from estate funds before assets are distributed.
+              IHT must be paid by <strong>the end of the sixth month after the person died</strong>. Interest charged after that. IHT on property can be paid in 10 annual instalments. Executors are personally liable. Usually paid from estate funds before assets are distributed.
             </div>
           </div>
         </div>
@@ -498,6 +518,8 @@
       <div class="info-section">
         <h2>How UK Inheritance Tax Works</h2>
         <p>Inheritance tax is charged at 40% on the value of your estate above the nil-rate band when you die. Here's what you need to know:</p>
+
+        <p><strong>From 6 April 2027:</strong> most unused pension funds will count as part of your estate. The thresholds below are frozen until April 2031.</p>
 
         <h3>Key IHT Thresholds for 2026/27</h3>
         <ul>
@@ -529,7 +551,7 @@
       </div>
 
       <div class="disclaimer">
-        <p><strong>⚠️ Disclaimer:</strong> This calculator provides estimates based on 2026/27 IHT rules. Actual inheritance tax liability depends on specific circumstances including domicile, trusts, business property, and HMRC valuations. This is for guidance only and not legal or financial advice. Consult a qualified estate planner, solicitor, or tax advisor for personalised advice.</p>
+        <p><strong>⚠️ Disclaimer:</strong> This calculator provides estimates based on 2026/27 IHT rules. Actual inheritance tax liability depends on specific circumstances including how long you have lived in the UK, trusts, business property, and HMRC valuations. This is for guidance only and not legal or financial advice. Consult a qualified estate planner, solicitor, or tax advisor for personalised advice.</p>
       </div>
     </div>
   </main>

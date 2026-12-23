@@ -1,12 +1,12 @@
 // ==========================================================================
 // UK Financial Hub - Inheritance Tax Calculator Logic
-// 2026/27 Tax Year
+// Allowances frozen until April 2031
 // ==========================================================================
 
 let ihtBreakdownChart = null;
 let ihtComparisonChart = null;
 
-// ---- IHT Constants (2026/27) ----
+// ---- IHT Constants ----
 const IHT_RATE = 0.40;
 const IHT_CHARITY_RATE = 0.36;
 const NIL_RATE_BAND = 325000;
@@ -35,6 +35,8 @@ const savingsValue = document.getElementById('savingsValue');
 const savingsValueSlider = document.getElementById('savingsValueSlider');
 const investmentsValue = document.getElementById('investmentsValue');
 const investmentsValueSlider = document.getElementById('investmentsValueSlider');
+const pensionsValue = document.getElementById('pensionsValue');
+const taxYear = document.getElementById('taxYear');
 const otherAssetsValue = document.getElementById('otherAssetsValue');
 const maritalStatus = document.getElementById('maritalStatus');
 const passToChildren = document.getElementById('passToChildren');
@@ -66,7 +68,7 @@ syncSliderAndInput(liabilitiesSlider, liabilities);
 
 // ---- Event Listeners ----
 const allInputs = [
-  propertyValue, savingsValue, investmentsValue, otherAssetsValue,
+  propertyValue, savingsValue, investmentsValue, pensionsValue, otherAssetsValue, taxYear,
   maritalStatus, passToChildren, giftsLast7, charitableDonation, liabilities
 ];
 allInputs.forEach(el => {
@@ -79,6 +81,7 @@ function calculateIHT() {
   const property = parseFloat(propertyValue.value) || 0;
   const savings = parseFloat(savingsValue.value) || 0;
   const investments = parseFloat(investmentsValue.value) || 0;
+  const pensions = getTaxYearData().pensionsInEstate ? parseFloat(pensionsValue.value) || 0 : 0;
   const otherAssets = parseFloat(otherAssetsValue.value) || 0;
   const status = maritalStatus.value;
   const toChildren = passToChildren.checked;
@@ -87,7 +90,7 @@ function calculateIHT() {
   const debts = parseFloat(liabilities.value) || 0;
 
   // 1. Total estate
-  const grossEstate = property + savings + investments + otherAssets;
+  const grossEstate = property + savings + investments + pensions + otherAssets;
   const netEstate = Math.max(0, grossEstate - debts);
 
   // 2. Deductions
@@ -391,6 +394,7 @@ function setIHTExample(property, savings, investments, status, children) {
   savingsValueSlider.value = Math.min(savings, parseInt(savingsValueSlider.max));
   investmentsValue.value = investments;
   investmentsValueSlider.value = Math.min(investments, parseInt(investmentsValueSlider.max));
+  pensionsValue.value = 0;
   otherAssetsValue.value = 0;
   maritalStatus.value = status;
   passToChildren.checked = children;
@@ -411,6 +415,7 @@ function resetIHTCalculator() {
   savingsValueSlider.value = 100000;
   investmentsValue.value = 50000;
   investmentsValueSlider.value = 50000;
+  pensionsValue.value = 0;
   otherAssetsValue.value = 0;
   maritalStatus.value = 'single';
   passToChildren.checked = true;

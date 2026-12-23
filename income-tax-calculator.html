@@ -118,6 +118,15 @@
           <h3>Your Income Details</h3>
           
           <div class="form-group">
+            <label class="form-label" for="taxYear">Tax Year</label>
+            <select id="taxYear">
+              <option value="2026/27" selected>2026/27</option>
+              <option value="2027/28">2027/28</option>
+            </select>
+            <p class="text-muted" id="taxYearNote" style="margin-top: 0.5rem;" hidden>Uses rates announced by December 2026. Scottish bands are proposals until approved, and Plan 4 uses the 2026/27 threshold because the new one is not out yet. Other income is taxed as rental profit, at the higher rates that start in April 2027.</p>
+          </div>
+
+          <div class="form-group">
             <label class="form-label">
               <span>Annual Salary (Gross)</span>
               <span class="tooltip" data-tooltip="Your salary before tax">ⓘ</span>
@@ -177,7 +186,7 @@
           <div class="form-group">
             <label class="form-label">
               <span>Other Taxable Income</span>
-              <span class="tooltip" data-tooltip="Rental, dividends, etc.">ⓘ</span>
+              <span class="tooltip" data-tooltip="Treated as rental profit. Leave out dividends and savings interest, which have their own rates">ⓘ</span>
             </label>
             <div class="input-group">
               <span class="input-prefix">£</span>
@@ -432,7 +441,7 @@
               <span class="jargon-toggle">▼</span>
             </div>
             <div class="jargon-definition">
-              Runs from <strong>6 April to 5 April</strong> (not calendar year). Current year is 2026/27. Important for tax returns, ISA allowances, and pension contributions. Rates usually announced in March Budget.
+              Runs from <strong>6 April to 5 April</strong> (not calendar year). 2026/27 ends on 5 April 2027. Important for tax returns, ISA allowances, and pension contributions. Changes are usually announced in the autumn Budget.
             </div>
           </div>
 

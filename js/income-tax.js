@@ -6,6 +6,7 @@ let taxBreakdownChart = null;
 let taxBandsChart = null;
 
 // Get DOM elements
+const taxYear = document.getElementById('taxYear');
 const salary = document.getElementById('salary');
 const salarySlider = document.getElementById('salarySlider');
 const region = document.getElementById('region');
@@ -27,7 +28,7 @@ salary.addEventListener('input', () => {
 });
 
 // Add event listeners
-[salary, region, pension, studentLoan, otherIncome].forEach(el => {
+[taxYear, salary, region, pension, studentLoan, otherIncome].forEach(el => {
   el.addEventListener('input', calculateTax);
 });
 
@@ -55,7 +56,24 @@ function calculateTax() {
   
   // Calculate income tax
   const taxBands = getIncomeTaxBands(taxableIncome, regionValue);
-  const { tax: incomeTax, breakdown: taxBreakdown } = calculateIncomeTax(taxableIncome, taxBands);
+  const { tax: bandedTax, breakdown: taxBreakdown } = calculateIncomeTax(taxableIncome, taxBands);
+
+  // From April 2027 rental profit has higher rates. It counts as the top slice of
+  // income, after the personal allowance has been used on salary.
+  const uplift = getTaxYearData().propertyUplift[regionValue];
+  const taxedOtherIncome = Math.min(otherInc, Math.max(0, taxableIncome - getPersonalAllowance(taxableIncome)));
+  const rentalExtraTax = taxedOtherIncome * uplift;
+  if (rentalExtraTax > 0) {
+    taxBreakdown.push({
+      name: 'Extra on rental profit',
+      min: taxableIncome - taxedOtherIncome,
+      max: taxableIncome,
+      rate: '+' + (uplift * 100).toFixed(0) + '%',
+      taxableIncome: taxedOtherIncome,
+      taxPaid: rentalExtraTax
+    });
+  }
+  const incomeTax = bandedTax + rentalExtraTax;
   
   // Calculate National Insurance
   const { ni: nationalInsurance, breakdown: niBreakdown } = calculateNI(grossSalary);
@@ -415,7 +433,7 @@ async function generateTaxPDF(event) {
     doc.setFontSize(20);
     doc.text('UK Financial Hub', 20, 20);
     doc.setFontSize(16);
-    doc.text('Income Tax Report 2026/27', 20, 30);
+    doc.text(`Income Tax Report ${taxYear.value}`, 20, 30);
     
     doc.setFontSize(10);
     doc.text(`Generated: ${new Date().toLocaleDateString('en-GB')}`, 20, 40);
@@ -460,7 +478,7 @@ async function generateTaxPDF(event) {
     
     // Disclaimer
     doc.setFontSize(8);
-    doc.text('Disclaimer: This report is for guidance only based on 2026/27 tax rates.', 20, 280);
+    doc.text(`Disclaimer: This report is for guidance only based on ${taxYear.value} tax rates.`, 20, 280);
     doc.text('Not financial or tax advice. Consult HMRC or a tax advisor for specific situations.', 20, 285);
     
     doc.save(`tax-report-${Date.now()}.pdf`);
