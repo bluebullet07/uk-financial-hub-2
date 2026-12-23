@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found | UK Financial Hub</title>
+  <meta name="robots" content="noindex">
+  
+    <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <link rel="stylesheet" href="/css/dropdown-nav.css">
+</head>
+
+<body>
+  <!-- 
+  DROPDOWN NAVIGATION - Replace existing <header> in ALL pages
+  
+  This navigation supports:
+  - 3 dropdown menus (Tax, Property, Savings)
+  - Desktop hover dropdowns
+  - Mobile click-to-expand
+  - Scalable for future calculators
+-->
+
+<header class="header">
+  <div class="nav-container">
+    <a href="/index.html" class="logo">UK Financial Hub</a>
+    <button class="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        
+        <!-- Tax Calculators Dropdown -->
+        <li class="dropdown">
+          <a href="#" class="nav-link dropdown-toggle">
+            Tax Calculators <span class="arrow">▼</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="/income-tax-calculator.html">💷 Income Tax Calculator</a></li>
+            <li><a href="/self-employed-tax-calculator.html">💼 Self-Employed Tax</a></li>
+            <li><a href="/inheritance-tax-calculator.html">🏛️ Inheritance Tax</a></li>
+          </ul>
+        </li>
+        
+        <!-- Property Dropdown -->
+        <li class="dropdown">
+          <a href="#" class="nav-link dropdown-toggle">
+            Property <span class="arrow">▼</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="/mortgage-calculator-enhanced.html">🏠 Mortgage Calculator</a></li>
+            <li><a href="/stamp-duty-calculator.html">🏛️ Stamp Duty Calculator</a></li>
+          </ul>
+        </li>
+        
+        <!-- Savings & Investment Dropdown -->
+        <li class="dropdown">
+          <a href="#" class="nav-link dropdown-toggle">
+            Savings <span class="arrow">▼</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="/compound-interest-calculator.html">📈 Compound Interest</a></li>
+            <li><a href="/simple-interest-calculator.html">💰 Simple Interest</a></li>
+            <li><a href="/investment-calculator.html">📊 Investment Calculator</a></li>
+          </ul>
+        </li>
+        
+        <li><a href="/blog.html" class="nav-link">Blog</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- 
+  NOTES:
+  - Replace entire <header class="header">...</header> section
+  - Works with existing CSS (just add dropdown-nav.css)
+  - Works with existing common.js (just add dropdown-nav.js)
+  - Emojis in dropdown optional (remove if you don't want them)
+-->
+
+
+  <main class="blog-content">
+    <section class="section">
+      <div class="container" style="text-align: center; padding: 4rem 1rem;">
+        <h1>We can't find that page</h1>
+        <p>The address may be wrong, or the page may have moved. Try one of these instead:</p>
+        <p><a href="/index.html">All calculators</a></p>
+        <p><a href="/blog.html">Guides and articles</a></p>
+        <p><a href="/contact.html">Contact us</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>About UK Financial Hub</h4>
+          <p>Free, accurate financial calculators for UK residents. Updated regularly with the latest tax rates and regulations.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Calculators</h4>
+          <ul class="footer-links">
+            <li><a href="/mortgage-calculator-enhanced.html">Mortgage Calculator</a></li>
+            <li><a href="/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="/stamp-duty-calculator.html">Stamp Duty Calculator</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 UK Financial Hub. All calculators updated for 2026/27 tax year. Not financial advice.</p>
+        <p><button type="button" class="cookie-choices">Cookie choices</button></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/analytics.js"></script>
+</body>
+</html>

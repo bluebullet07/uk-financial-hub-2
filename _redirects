@@ -1,4 +1,9 @@
 # Netlify redirects file
-# This ensures client-side routing works correctly
+# Missing pages are answered by 404.html. Do not add a catch-all to index.html:
+# it makes every wrong address look like a copy of the homepage to search engines.
 
-/*    /index.html   200
+# Addresses the guides used to name as their main address
+/blog/uk-mortgage-calculator-2026-guide.html         /mortgage-calculator-2026-guide.html         301
+/blog/uk-mortgage-calculator-2026-guide              /mortgage-calculator-2026-guide.html         301
+/blog/self-employed-tax-calculator-2026-guide.html   /self-employed-tax-calculator-2026-guide.html 301
+/blog/self-employed-tax-calculator-2026-guide        /self-employed-tax-calculator-2026-guide.html 301
