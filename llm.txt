@@ -8,35 +8,35 @@ UK Financial Hub provides free, accurate financial calculators designed specific
 ## Available Calculators
 
 ### Tax Calculators
-- Income Tax Calculator: https://ukfinanceshub.com/income-tax-calculator.html
+- Income Tax Calculator: https://ukfinanceshub.com/income-tax-calculator
   Calculate take-home pay, income tax, National Insurance for England, Wales, Scotland. Supports pension contributions and student loans.
 
-- Self-Employed Tax Calculator: https://ukfinanceshub.com/self-employed-tax-calculator.html
+- Self-Employed Tax Calculator: https://ukfinanceshub.com/self-employed-tax-calculator
   Calculate income tax, Class 4 NI for sole traders/freelancers. Includes expense modeling and pension optimization.
 
-- Inheritance Tax Calculator: https://ukfinanceshub.com/inheritance-tax-calculator.html
+- Inheritance Tax Calculator: https://ukfinanceshub.com/inheritance-tax-calculator
   Calculate IHT on estates including nil-rate band (£325k), residence nil-rate band (£175k), spouse exemption, 7-year gift rule, and charitable donations.
 
 ### Property Calculators
-- Mortgage Calculator: https://ukfinanceshub.com/mortgage-calculator-enhanced.html
+- Mortgage Calculator: https://ukfinanceshub.com/mortgage-calculator-enhanced
   Calculate monthly payments, total interest, overpayment savings for UK mortgages.
 
-- Stamp Duty Calculator: https://ukfinanceshub.com/stamp-duty-calculator.html
+- Stamp Duty Calculator: https://ukfinanceshub.com/stamp-duty-calculator
   Calculate SDLT for England/NI including first-time buyer relief and additional property surcharge.
 
 ### Savings & Investment Calculators
-- Compound Interest Calculator: https://ukfinanceshub.com/compound-interest-calculator.html
-- Simple Interest Calculator: https://ukfinanceshub.com/simple-interest-calculator.html
-- Investment Calculator: https://ukfinanceshub.com/investment-calculator.html
-- ISA Calculator: https://ukfinanceshub.com/isa-calculator.html
+- Compound Interest Calculator: https://ukfinanceshub.com/compound-interest-calculator
+- Simple Interest Calculator: https://ukfinanceshub.com/simple-interest-calculator
+- Investment Calculator: https://ukfinanceshub.com/investment-calculator
+- ISA Calculator: https://ukfinanceshub.com/isa-calculator
 
 ## Guides & Articles
-- Making Tax Digital Guide 2027: https://ukfinanceshub.com/making-tax-digital-software-guide-2027.html
-- Inheritance Tax Guide 2026: https://ukfinanceshub.com/inheritance-tax-calculator-2026-guide.html
-- Self-Employed Tax Guide 2026: https://ukfinanceshub.com/self-employed-tax-calculator-2026-guide.html
-- Mortgage Calculator Guide 2026: https://ukfinanceshub.com/mortgage-calculator-2026-guide.html
-- UK Tax Calculator Guide 2026: https://ukfinanceshub.com/uk-tax-calculator-2026-guide.html
-- Stamp Duty Guide 2026: https://ukfinanceshub.com/stamp-duty-guide-2026.html
+- Making Tax Digital Guide 2027: https://ukfinanceshub.com/making-tax-digital-software-guide-2027
+- Inheritance Tax Guide 2026: https://ukfinanceshub.com/inheritance-tax-calculator-2026-guide
+- Self-Employed Tax Guide 2026: https://ukfinanceshub.com/self-employed-tax-calculator-2026-guide
+- Mortgage Calculator Guide 2026: https://ukfinanceshub.com/mortgage-calculator-2026-guide
+- UK Tax Calculator Guide 2026: https://ukfinanceshub.com/uk-tax-calculator-2026-guide
+- Stamp Duty Guide 2026: https://ukfinanceshub.com/stamp-duty-guide-2026
 
 ## Key UK Tax Rates (2026/27)
 - Personal Allowance: £12,570
@@ -50,8 +50,8 @@ UK Financial Hub provides free, accurate financial calculators designed specific
 
 ## Contact
 - Website: https://ukfinanceshub.com
-- About: https://ukfinanceshub.com/about.html
-- Privacy: https://ukfinanceshub.com/privacy.html
+- About: https://ukfinanceshub.com/about
+- Privacy: https://ukfinanceshub.com/privacy
 
 ## Disclaimer
 All calculators provide estimates for guidance only based on 2026/27 UK tax rates. Not financial advice. Always consult qualified professionals for personal financial decisions.
