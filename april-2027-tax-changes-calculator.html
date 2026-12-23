@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>April 2027 Tax Changes Calculator: Sole Traders &amp; Landlords | UK Financial Hub</title>
+  <meta name="description" content="See how your tax changes in April 2027 if you are self-employed, rent out property, or both. Compare 2026/27 with 2027/28, check your Making Tax Digital start date and get a to-do list.">
+  <link rel="canonical" href="https://ukfinanceshub.com/april-2027-tax-changes-calculator">
+  <meta property="og:title" content="April 2027 Tax Changes Calculator for Sole Traders and Landlords">
+  <meta property="og:description" content="See how your tax changes in April 2027 if you are self-employed, rent out property, or both. Compare 2026/27 with 2027/28, check your Making Tax Digital start date and get a to-do list.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ukfinanceshub.com/april-2027-tax-changes-calculator">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/mortgage-enhanced.css">
+  <link rel="stylesheet" href="css/dropdown-nav.css">
+  <link rel="stylesheet" href="css/april-2027.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "April 2027 Tax Changes Calculator",
+  "url": "https://ukfinanceshub.com/april-2027-tax-changes-calculator",
+  "description": "See how your tax changes in April 2027 if you are self-employed, rent out property, or both. Compare 2026/27 with 2027/28, check your Making Tax Digital start date and get a to-do list.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
+  }
+}
+  </script>
+</head>
+
+<body>
+<header class="header">
+  <div class="nav-container">
+    <a href="index.html" class="logo">UK Financial Hub</a>
+    <button class="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        
+        <!-- Tax Calculators Dropdown -->
+        <li class="dropdown">
+          <a href="#" class="nav-link dropdown-toggle">
+            Tax Calculators <span class="arrow">▼</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="income-tax-calculator.html">💷 Income Tax Calculator</a></li>
+            <li><a href="self-employed-tax-calculator.html">💼 Self-Employed Tax</a></li>
+            <li><a href="inheritance-tax-calculator.html">🏛️ Inheritance Tax</a></li>
+            <li><a href="april-2027-tax-changes-calculator.html">📅 April 2027 Changes</a></li>
+          </ul>
+        </li>
+        
+        <!-- Property Dropdown -->
+        <li class="dropdown">
+          <a href="#" class="nav-link dropdown-toggle">
+            Property <span class="arrow">▼</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="mortgage-calculator-enhanced.html">🏠 Mortgage Calculator</a></li>
+            <li><a href="stamp-duty-calculator.html">🏛️ Stamp Duty Calculator</a></li>
+          </ul>
+        </li>
+        
+        <!-- Savings & Investment Dropdown -->
+        <li class="dropdown">
+          <a href="#" class="nav-link dropdown-toggle">
+            Savings <span class="arrow">▼</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="compound-interest-calculator.html">📈 Compound Interest</a></li>
+            <li><a href="simple-interest-calculator.html">💰 Simple Interest</a></li>
+            <li><a href="investment-calculator.html">📊 Investment Calculator</a></li>
+          </ul>
+        </li>
+        
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <span>April 2027 Tax Changes</span>
+      </div>
+
+      <div class="calculator-header">
+        <h1>April 2027 Tax Changes Calculator</h1>
+        <p>For sole traders and landlords. See your tax before and after 6 April 2027, when Making Tax Digital starts for you, and what to do by when.</p>
+      </div>
+
+      <div class="calculator-layout">
+        <form class="calculator-inputs" id="aprilForm" autocomplete="off">
+          <h2>Your year</h2>
+          <p class="text-muted">Use yearly amounts. Leave anything that doesn't apply at 0.</p>
+
+          <div class="april-examples">
+            <button type="button" class="btn btn-secondary" data-example='{"turnover": 38000, "expenses": 12000}'>Sole trader</button>
+            <button type="button" class="btn btn-secondary" data-example='{"rent": 14000, "rentCosts": 2500, "interest": 4500, "wages": 45000}'>Landlord with a job</button>
+            <button type="button" class="btn btn-secondary" data-example='{"turnover": 22000, "expenses": 5000, "rent": 11000, "rentCosts": 2000, "interest": 3000}'>Both</button>
+          </div>
+
+          <fieldset>
+            <legend>Self-employment</legend>
+            <div class="form-group">
+              <label class="form-label" for="turnover">Income before expenses</label>
+              <div class="input-group">
+                <span class="input-prefix">£</span>
+                <input type="number" id="turnover" class="has-prefix" value="22000" min="0" step="100" inputmode="decimal">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="expenses">Business expenses</label>
+              <div class="input-group">
+                <span class="input-prefix">£</span>
+                <input type="number" id="expenses" class="has-prefix" value="5000" min="0" step="100" inputmode="decimal">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Renting out property</legend>
+            <div class="form-group">
+              <label class="form-label" for="rent">Rent received</label>
+              <div class="input-group">
+                <span class="input-prefix">£</span>
+                <input type="number" id="rent" class="has-prefix" value="11000" min="0" step="100" inputmode="decimal" aria-describedby="rentHint">
+              </div>
+              <p class="text-muted" id="rentHint">Only your share if you own it with someone.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rentCosts">Running costs</label>
+              <div class="input-group">
+                <span class="input-prefix">£</span>
+                <input type="number" id="rentCosts" class="has-prefix" value="2000" min="0" step="100" inputmode="decimal" aria-describedby="rentCostsHint">
+              </div>
+              <p class="text-muted" id="rentCostsHint">Repairs, insurance, agent fees. Leave out mortgage payments.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="interest">Mortgage interest</label>
+              <div class="input-group">
+                <span class="input-prefix">£</span>
+                <input type="number" id="interest" class="has-prefix" value="3000" min="0" step="100" inputmode="decimal" aria-describedby="interestHint">
+              </div>
+              <p class="text-muted" id="interestHint">Interest only, not the part that pays off the loan.</p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>About you</legend>
+            <div class="form-group">
+              <label class="form-label" for="wages">Wages from a job, before tax</label>
+              <div class="input-group">
+                <span class="input-prefix">£</span>
+                <input type="number" id="wages" class="has-prefix" value="0" min="0" step="100" inputmode="decimal" aria-describedby="wagesHint">
+              </div>
+              <p class="text-muted" id="wagesHint">Include a pension you receive.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="region">Where you live</label>
+              <select id="region">
+                <option value="england" selected>England, Wales or Northern Ireland</option>
+                <option value="scotland">Scotland</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Making Tax Digital</legend>
+            <div class="form-group">
+              <label class="form-label" for="income2025">Self-employment plus rent in 2025/26</label>
+              <div class="input-group">
+                <span class="input-prefix">£</span>
+                <input type="number" id="income2025" class="has-prefix" value="33000" min="0" step="100" inputmode="decimal" aria-describedby="income2025Hint">
+              </div>
+              <p class="text-muted" id="income2025Hint">Before expenses, from your 2025/26 tax return. We assume it matches this year until you change it.</p>
+            </div>
+            <label class="april-check"><input type="checkbox" id="over50k"> <span>It was over £50,000 in 2024/25</span></label>
+            <label class="april-check"><input type="checkbox" id="vat"> <span>I'm VAT registered</span></label>
+            <label class="april-check"><input type="checkbox" id="bank"> <span>I have a business account with NatWest, Royal Bank of Scotland, Ulster Bank or Mettle</span></label>
+          </fieldset>
+        </form>
+
+        <div class="calculator-results">
+          <h2>What changes for you</h2>
+
+          <div class="result-card highlight" aria-live="polite">
+            <div class="result-label" id="changeLabel">You pay more in 2027/28</div>
+            <div class="result-value" id="changeValue">£240</div>
+            <div class="result-subtext" id="changeNote">About £20 a month, if your income stays the same</div>
+          </div>
+
+          <h3>Why</h3>
+          <ul class="april-reasons" id="reasons"></ul>
+
+          <table class="april-table">
+            <caption>Your tax for the year</caption>
+            <thead><tr><td></td><th scope="col">2026/27</th><th scope="col">2027/28</th><th scope="col">Change</th></tr></thead>
+            <tbody>
+              <tr id="rowIncomeTax"><td>Income tax</td><td></td><td></td><td></td></tr>
+              <tr id="rowRelief"><td>Mortgage interest relief</td><td></td><td></td><td></td></tr>
+              <tr id="rowNi"><td>National Insurance on profit</td><td></td><td></td><td></td></tr>
+              <tr id="rowTotal" class="april-total"><td>Total</td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <p class="text-muted">Includes income tax on your wages, but not the National Insurance taken from them.</p>
+          <p class="text-muted" id="niNote" hidden>With wages as well, your self-employed National Insurance may be a little lower than shown.</p>
+
+          <div class="result-card april-mtd">
+            <div class="result-label">Making Tax Digital</div>
+            <strong id="mtdTitle">You start on 6 April 2027</strong>
+            <p id="mtdWhy">Your self-employment and rent were over £30,000 in 2025/26, before expenses.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="info-section" id="softwareSection">
+        <h2>What the software could cost you</h2>
+        <p>Some well-known options at their normal prices, excluding VAT and introductory offers. HMRC doesn't recommend any product, and <a href="https://www.gov.uk/guidance/find-software-that-works-with-making-tax-digital-for-income-tax">its full list</a> has many more.</p>
+        <table class="april-table april-software">
+          <thead><tr><th scope="col">Software</th><th scope="col">A year</th><th scope="col">Worth knowing</th></tr></thead>
+          <tbody id="softwareBody"></tbody>
+        </table>
+        <p class="text-muted">Prices checked December 2026 on each company's website. Our <a href="making-tax-digital-software-guide-2027.html">software guide</a> explains how to choose.</p>
+      </section>
+
+      <section class="info-section april-todo">
+        <h2>Your to-do list</h2>
+        <ol id="toDoList"></ol>
+        <button type="button" class="btn btn-primary" id="printList">Print or save as PDF</button>
+        <p class="text-muted">Your numbers stay on this device. We don't save them, so print the list if you want to keep it.</p>
+      </section>
+
+      <section class="info-section">
+        <h2>What changes on 6 April 2027</h2>
+        <table class="april-table">
+          <thead><tr><td></td><th scope="col">2026/27</th><th scope="col">2027/28</th></tr></thead>
+          <tbody>
+            <tr><td>Tax on rental profit (England, Wales, Northern Ireland)</td><td class="april-wrap">20%, 40%, 45%</td><td class="april-wrap">24%, 44%, 49%</td></tr>
+            <tr><td>Tax on rental profit (Scotland)</td><td class="april-wrap">19% to 48%</td><td class="april-wrap">25% to 54%</td></tr>
+            <tr><td>Relief on mortgage interest for landlords</td><td>20%</td><td>24%</td></tr>
+            <tr><td>Trading allowance</td><td>£1,000</td><td>£3,000</td></tr>
+            <tr><td>Making Tax Digital applies above</td><td>£50,000</td><td>£30,000</td></tr>
+            <tr><td>Tax on self-employed profit</td><td colspan="2" class="april-wrap">Same rates, and the same £12,570 personal allowance</td></tr>
+          </tbody>
+        </table>
+        <p>The rental rates and the £3,000 allowance were announced in the 2026 Budget and still need Parliament's approval. Scotland's rates need the Scottish Parliament's.</p>
+        <p>Sources: GOV.UK on <a href="https://www.gov.uk/government/publications/income-tax-changes-to-tax-rates-for-property-and-savings-income/income-tax-changes-to-tax-rates-for-property-and-savings-income">property rates</a>, the <a href="https://www.gov.uk/government/publications/income-tax-increasing-the-trading-allowance/increasing-the-trading-allowance">trading allowance</a> and <a href="https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax">Making Tax Digital</a>, the <a href="https://www.gov.scot/publications/scottish-budget-2027-to-2028/pages/2/">Scottish Budget</a>, and <a href="https://www.icaew.com/insights/tax-news/2026/oct-2026/preparing-for-2027-28-changes-to-the-calculation-of-income-tax">ICAEW</a> on mortgage interest and how allowances are used.</p>
+      </section>
+
+      <section class="info-section">
+        <h2>Three worked examples</h2>
+        <h3>Sole trader, no rent</h3>
+        <p>A freelance designer in England invoices £38,000 and has £12,000 of expenses. Tax and National Insurance come to £3,492 in both years, so <strong>nothing changes in the bill</strong>. But £38,000 is over £30,000, so Making Tax Digital starts on 6 April 2027.</p>
+        <h3>Landlord with a job</h3>
+        <p>Someone in England earns £45,000 and receives £14,000 rent, with £2,500 of running costs and £4,500 of mortgage interest. Their income tax goes from £9,132 to £9,412, which is <strong>£280 more</strong>. Only the £14,000 rent counts for Making Tax Digital, so they don't have to join yet.</p>
+        <h3>Both</h3>
+        <p>A plumber in England takes £22,000 with £5,000 of expenses, and receives £11,000 rent with £2,000 of costs and £3,000 of mortgage interest. The bill goes from £2,352 to £2,592, which is <strong>£240 more</strong>. The two incomes add up to £33,000, so Making Tax Digital starts on 6 April 2027.</p>
+      </section>
+
+      <div class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">Does self-employed tax go up in April 2027?</button>
+          <div class="faq-answer">
+            <p>Not the rates. Income tax on self-employed profit and Class 4 National Insurance stay the same. If your expenses are under £3,000, the bigger trading allowance could cut your bill.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">How much more tax will landlords pay?</button>
+          <div class="faq-answer">
+            <p>In England, Wales and Northern Ireland, 4p more for each £1 of taxed rental profit. Relief on mortgage interest also rises from 20% to 24%, which gives some of that back. In Scotland it's 6p more under the proposed rates.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">Does my salary count for Making Tax Digital?</button>
+          <div class="faq-answer">
+            <p>No. Only self-employment and rent count, added together before expenses. Wages, dividends and pensions don't.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">I have a business and a rental. Do I send one update or two?</button>
+          <div class="faq-answer">
+            <p>Two each quarter, one for the business and one for the property. Some software needs a separate account for each, which is why the cost above can be higher.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">What does this calculator leave out?</button>
+          <div class="faq-answer">
+            <p>Savings interest, dividends, pension payments, student loans, Child Benefit charges, losses from earlier years and property abroad. It also assumes your income is the same in both years.</p>
+            <p>For savings and dividends as well, ask an accountant or check GOV.UK.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <p><strong>⚠️ Disclaimer:</strong> This is an estimate for guidance, not tax advice. It uses rates announced by December 2026, some of which aren't law yet. Check GOV.UK or an accountant before you decide.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>About UK Financial Hub</h4>
+          <p>Free, accurate financial calculators for UK residents. Updated regularly with the latest tax rates and regulations.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Calculators</h4>
+          <ul class="footer-links">
+            <li><a href="mortgage-calculator-enhanced.html">Mortgage Calculator</a></li>
+            <li><a href="income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="self-employed-tax-calculator.html">Self-Employed Tax</a></li>
+            <li><a href="stamp-duty-calculator.html">Stamp Duty Calculator</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>More Tools</h4>
+          <ul class="footer-links">
+            <li><a href="simple-interest-calculator.html">Simple Interest</a></li>
+            <li><a href="compound-interest-calculator.html">Compound Interest</a></li>
+            <li><a href="investment-calculator.html">Investment Returns</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 UK Financial Hub. All calculators updated for 2026/27 tax year. Not financial advice.</p>
+        <p><button type="button" class="cookie-choices">Cookie choices</button></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/april-2027.js"></script>
+</body>
+</html>

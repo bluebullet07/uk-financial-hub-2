@@ -326,6 +326,8 @@ const TAX_YEARS = {
     starts: new Date(2026, 3, 6),
     incomeTax: { england: ENGLAND_BANDS, scotland: scotlandBands(16537, 29526) },
     propertyUplift: { england: 0, scotland: 0 },
+    // Share of a landlord's mortgage interest that comes off the tax bill, UK-wide
+    financeCostRelief: 0.20,
     pensionsInEstate: false,
     tradingAllowance: 1000,
     studentLoans: {
@@ -342,6 +344,7 @@ const TAX_YEARS = {
     incomeTax: { england: ENGLAND_BANDS, scotland: scotlandBands(16676, 30117) },
     // Rental profit is taxed at the normal rate plus this
     propertyUplift: { england: 0.04, scotland: 0.06 },
+    financeCostRelief: 0.24,
     // Most unused pensions count towards inheritance tax
     pensionsInEstate: true,
     tradingAllowance: 3000,
@@ -398,8 +401,8 @@ function getPersonalAllowance(income, fullAllowance = 12570) {
  * Income tax bands for a given income. As the personal allowance shrinks,
  * every band below the additional/top rate starts that much earlier.
  */
-function getIncomeTaxBands(income, regionKey) {
-  const { personalAllowance, bands } = getTaxYearData().incomeTax[regionKey];
+function getIncomeTaxBands(income, regionKey, yearData = getTaxYearData()) {
+  const { personalAllowance, bands } = yearData.incomeTax[regionKey];
   const lost = personalAllowance - getPersonalAllowance(income, personalAllowance);
   const shift = limit => (limit === 0 || limit >= ADDITIONAL_RATE_START) ? limit : limit - lost;
   return bands.map(band => ({ ...band, min: shift(band.min), max: shift(band.max) }));

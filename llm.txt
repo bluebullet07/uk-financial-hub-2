@@ -17,6 +17,9 @@ UK Financial Hub provides free, accurate financial calculators designed specific
 - Inheritance Tax Calculator: https://ukfinanceshub.com/inheritance-tax-calculator
   Calculate IHT on estates including nil-rate band (£325k), residence nil-rate band (£175k), spouse exemption, 7-year gift rule, and charitable donations.
 
+- April 2027 Tax Changes Calculator: https://ukfinanceshub.com/april-2027-tax-changes-calculator
+  For sole traders and landlords. Compares 2026/27 with 2027/28 tax on self-employed profit and rent, gives the Making Tax Digital start date and a to-do list.
+
 ### Property Calculators
 - Mortgage Calculator: https://ukfinanceshub.com/mortgage-calculator-enhanced
   Calculate monthly payments, total interest, overpayment savings for UK mortgages.
