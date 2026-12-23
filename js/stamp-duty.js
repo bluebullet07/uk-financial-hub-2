@@ -37,15 +37,15 @@ function calculateSDLT() {
     return;
   }
   
-  const bands = type === 'firstTime' && price <= 625000 ? SDLT_BANDS.firstTimeBuyer : 
-                type === 'additional' ? SDLT_BANDS.additional : SDLT_BANDS.standard;
+  const bands = type === 'firstTime' && price <= FIRST_TIME_BUYER_MAX_PRICE ? SDLT_BANDS.firstTimeBuyer : 
+                type === 'additional' && price >= ADDITIONAL_PROPERTY_MIN_PRICE ? SDLT_BANDS.additional : SDLT_BANDS.standard;
   
   const { sdlt, breakdown } = calculateSDLTByBands(price, bands);
   
   // Calculate comparison values
   const standardSDLT = calculateSDLTByBands(price, SDLT_BANDS.standard).sdlt;
-  const ftbSDLT = price <= 625000 ? calculateSDLTByBands(price, SDLT_BANDS.firstTimeBuyer).sdlt : standardSDLT;
-  const additionalSDLT = calculateSDLTByBands(price, SDLT_BANDS.additional).sdlt;
+  const ftbSDLT = price <= FIRST_TIME_BUYER_MAX_PRICE ? calculateSDLTByBands(price, SDLT_BANDS.firstTimeBuyer).sdlt : standardSDLT;
+  const additionalSDLT = price >= ADDITIONAL_PROPERTY_MIN_PRICE ? calculateSDLTByBands(price, SDLT_BANDS.additional).sdlt : standardSDLT;
   
   displaySDLTResults(price, sdlt, type, standardSDLT, ftbSDLT, additionalSDLT, breakdown);
   updateSDLTCharts(breakdown, price, ftbSDLT, standardSDLT, additionalSDLT);
@@ -128,7 +128,7 @@ function updateSDLTBreakdownChart(price, breakdown) {
       labels: labels,
       datasets: [{
         data: data,
-        backgroundColor: ['#10b981', '#3b82f6', '#8b5cf6', '#ef4444'],
+        backgroundColor: ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b', '#ef4444'],
         borderWidth: 0
       }]
     },

@@ -430,7 +430,7 @@ strong, b {
 
 .calculator-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 2rem;
   align-items: start;
 }
@@ -1393,7 +1393,7 @@ table tbody tr:last-child td {
 
 @media (max-width: 1024px) {
   .calculator-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   
   .footer-content {

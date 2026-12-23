@@ -31,14 +31,6 @@ salary.addEventListener('input', () => {
   el.addEventListener('input', calculateTax);
 });
 
-// Student loan thresholds for 2025/26
-const STUDENT_LOAN_THRESHOLDS = {
-  plan1: { threshold: 24990, rate: 0.09 },
-  plan2: { threshold: 27295, rate: 0.09 },
-  plan4: { threshold: 31395, rate: 0.09 },
-  postgrad: { threshold: 21000, rate: 0.06 }
-};
-
 /**
  * Main tax calculation function
  */
@@ -62,23 +54,23 @@ function calculateTax() {
   const taxableIncome = Math.max(0, totalIncome - annualPension);
   
   // Calculate income tax
-  const taxBands = UK_TAX_BANDS[regionValue];
+  const taxBands = getIncomeTaxBands(taxableIncome, regionValue);
   const { tax: incomeTax, breakdown: taxBreakdown } = calculateIncomeTax(taxableIncome, taxBands);
   
   // Calculate National Insurance
   const { ni: nationalInsurance, breakdown: niBreakdown } = calculateNI(grossSalary);
   
   // Calculate student loan
-  const studentLoanRepayment = calculateStudentLoan(grossSalary, studentLoanPlan);
+  const studentLoanRepayment = getStudentLoanRepayment(grossSalary, studentLoanPlan);
   
   // Calculate net income
-  const annualNet = grossSalary - incomeTax - nationalInsurance - annualPension - studentLoanRepayment;
+  const annualNet = totalIncome - incomeTax - nationalInsurance - annualPension - studentLoanRepayment;
   const monthlyNet = annualNet / 12;
-  const monthlyGross = grossSalary / 12;
+  const monthlyGross = totalIncome / 12;
   
   // Effective tax rate
   const totalDeductions = incomeTax + nationalInsurance;
-  const effectiveRate = grossSalary > 0 ? ((totalDeductions / grossSalary) * 100).toFixed(1) : 0;
+  const effectiveRate = totalIncome > 0 ? ((totalDeductions / totalIncome) * 100).toFixed(1) : 0;
   
   // Display results
   displayTaxResults({
@@ -95,7 +87,7 @@ function calculateTax() {
   });
   
   // Update charts
-  updateTaxCharts(taxableIncome, incomeTax, nationalInsurance, annualPension, studentLoanRepayment, taxBreakdown);
+  updateTaxCharts(totalIncome, incomeTax, nationalInsurance, annualPension, studentLoanRepayment, taxBreakdown);
   
   // Update tables
   updateTaxBandTable(taxBreakdown);
@@ -109,7 +101,7 @@ function calculateIncomeTax(income, taxBands) {
   let tax = 0;
   const breakdown = [];
   
-  for (const band of taxBands.bands) {
+  for (const band of taxBands) {
     if (income > band.min) {
       const taxableInBand = Math.min(income, band.max) - band.min;
       const bandTax = taxableInBand * band.rate;
@@ -159,19 +151,6 @@ function calculateNI(grossSalary) {
 }
 
 /**
- * Calculate student loan repayment
- */
-function calculateStudentLoan(grossSalary, plan) {
-  if (plan === 'none') return 0;
-  
-  const loanDetails = STUDENT_LOAN_THRESHOLDS[plan];
-  if (!loanDetails) return 0;
-  
-  const repayableIncome = Math.max(0, grossSalary - loanDetails.threshold);
-  return repayableIncome * loanDetails.rate;
-}
-
-/**
  * Display tax results
  */
 function displayTaxResults(results) {
@@ -208,7 +187,7 @@ function displayTaxResults(results) {
   // Update subtext
   const totalDeductions = results.incomeTax + results.nationalInsurance + results.annualPension + results.studentLoanRepayment;
   const takeHomePercent = ((results.annualNet / (results.monthlyGross * 12)) * 100).toFixed(1);
-  document.getElementById('takeHomeSubtext').textContent = `${takeHomePercent}% of gross salary`;
+  document.getElementById('takeHomeSubtext').textContent = `${takeHomePercent}% of gross income`;
 }
 
 /**
@@ -436,7 +415,7 @@ async function generateTaxPDF(event) {
     doc.setFontSize(20);
     doc.text('UK Financial Hub', 20, 20);
     doc.setFontSize(16);
-    doc.text('Income Tax Report 2025/26', 20, 30);
+    doc.text('Income Tax Report 2026/27', 20, 30);
     
     doc.setFontSize(10);
     doc.text(`Generated: ${new Date().toLocaleDateString('en-GB')}`, 20, 40);
@@ -481,7 +460,7 @@ async function generateTaxPDF(event) {
     
     // Disclaimer
     doc.setFontSize(8);
-    doc.text('Disclaimer: This report is for guidance only based on 2025/26 tax rates.', 20, 280);
+    doc.text('Disclaimer: This report is for guidance only based on 2026/27 tax rates.', 20, 280);
     doc.text('Not financial or tax advice. Consult HMRC or a tax advisor for specific situations.', 20, 285);
     
     doc.save(`tax-report-${Date.now()}.pdf`);

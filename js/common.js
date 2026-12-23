@@ -288,7 +288,7 @@ function createChart(canvasId, config) {
 }
 
 /* ==========================================================================
-   UK Tax Data 2025/26
+   UK Tax Data 2026/27 (source: GOV.UK, checked December 2026)
    ========================================================================== */
 
 const UK_TAX_BANDS = {
@@ -305,15 +305,53 @@ const UK_TAX_BANDS = {
     personalAllowance: 12570,
     bands: [
       { min: 0, max: 12570, rate: 0, name: 'Personal Allowance' },
-      { min: 12570, max: 14876, rate: 0.19, name: 'Starter rate' },
-      { min: 14876, max: 26561, rate: 0.20, name: 'Basic rate' },
-      { min: 26561, max: 43662, rate: 0.21, name: 'Intermediate rate' },
+      { min: 12570, max: 16537, rate: 0.19, name: 'Starter rate' },
+      { min: 16537, max: 29526, rate: 0.20, name: 'Basic rate' },
+      { min: 29526, max: 43662, rate: 0.21, name: 'Intermediate rate' },
       { min: 43662, max: 75000, rate: 0.42, name: 'Higher rate' },
       { min: 75000, max: 125140, rate: 0.45, name: 'Advanced rate' },
       { min: 125140, max: Infinity, rate: 0.48, name: 'Top rate' }
     ]
   }
 };
+
+const PERSONAL_ALLOWANCE_TAPER_START = 100000;
+const ADDITIONAL_RATE_START = 125140;
+
+/**
+ * Personal allowance after the £100,000 taper (£1 lost for every £2 above it)
+ */
+function getPersonalAllowance(income, fullAllowance = 12570) {
+  const reduction = Math.max(0, income - PERSONAL_ALLOWANCE_TAPER_START) / 2;
+  return Math.max(0, fullAllowance - reduction);
+}
+
+/**
+ * Income tax bands for a given income. As the personal allowance shrinks,
+ * every band below the additional/top rate starts that much earlier.
+ */
+function getIncomeTaxBands(income, regionKey) {
+  const { personalAllowance, bands } = UK_TAX_BANDS[regionKey];
+  const lost = personalAllowance - getPersonalAllowance(income, personalAllowance);
+  const shift = limit => (limit === 0 || limit >= ADDITIONAL_RATE_START) ? limit : limit - lost;
+  return bands.map(band => ({ ...band, min: shift(band.min), max: shift(band.max) }));
+}
+
+const STUDENT_LOAN_PLANS = {
+  plan1: { threshold: 26900, rate: 0.09 },
+  plan2: { threshold: 29385, rate: 0.09 },
+  plan4: { threshold: 33795, rate: 0.09 },
+  plan5: { threshold: 25000, rate: 0.09 },
+  postgrad: { threshold: 21000, rate: 0.06 }
+};
+
+/**
+ * Yearly student loan repayment for a given income
+ */
+function getStudentLoanRepayment(income, plan) {
+  const details = STUDENT_LOAN_PLANS[plan];
+  return details ? Math.max(0, income - details.threshold) * details.rate : 0;
+}
 
 const NI_BANDS = {
   class1: {
@@ -322,22 +360,34 @@ const NI_BANDS = {
       { min: 12570, max: 50270, rate: 0.08 },
       { min: 50270, max: Infinity, rate: 0.02 }
     ]
-  }
+  },
+  // Self-employed. Class 2 is no longer payable, so only Class 4 applies.
+  class4: [
+    { min: 0, max: 12570, rate: 0 },
+    { min: 12570, max: 50270, rate: 0.06 },
+    { min: 50270, max: Infinity, rate: 0.02 }
+  ]
 };
 
+const FIRST_TIME_BUYER_MAX_PRICE = 500000;
+const ADDITIONAL_PROPERTY_MIN_PRICE = 40000;
+
+// Rates for England and Northern Ireland from 1 April 2025
 const SDLT_BANDS = {
   standard: [
-    { min: 0, max: 250000, rate: 0 },
+    { min: 0, max: 125000, rate: 0 },
+    { min: 125000, max: 250000, rate: 0.02 },
     { min: 250000, max: 925000, rate: 0.05 },
     { min: 925000, max: 1500000, rate: 0.10 },
     { min: 1500000, max: Infinity, rate: 0.12 }
   ],
   firstTimeBuyer: [
-    { min: 0, max: 425000, rate: 0 },
-    { min: 425000, max: 625000, rate: 0.05 }
+    { min: 0, max: 300000, rate: 0 },
+    { min: 300000, max: 500000, rate: 0.05 }
   ],
   additional: [
-    { min: 0, max: 250000, rate: 0.05 },
+    { min: 0, max: 125000, rate: 0.05 },
+    { min: 125000, max: 250000, rate: 0.07 },
     { min: 250000, max: 925000, rate: 0.10 },
     { min: 925000, max: 1500000, rate: 0.15 },
     { min: 1500000, max: Infinity, rate: 0.17 }

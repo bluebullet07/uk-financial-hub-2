@@ -1,12 +1,12 @@
 // ==========================================================================
 // UK Financial Hub - Inheritance Tax Calculator Logic
-// 2025/26 Tax Year
+// 2026/27 Tax Year
 // ==========================================================================
 
 let ihtBreakdownChart = null;
 let ihtComparisonChart = null;
 
-// ---- IHT Constants (2025/26) ----
+// ---- IHT Constants (2026/27) ----
 const IHT_RATE = 0.40;
 const IHT_CHARITY_RATE = 0.36;
 const NIL_RATE_BAND = 325000;
@@ -98,10 +98,14 @@ function calculateIHT() {
   let nilRateBand = NIL_RATE_BAND;
   let residenceNilRate = 0;
 
-  // Married/civil partner - transferable NRB
+  // Widowed - unused NRB transferred from the first death
   if (status === 'widowed') {
     nilRateBand = NIL_RATE_BAND * 2; // £650,000
   }
+
+  // Gifts made in the last 7 years use up the NRB before the estate does
+  const giftsAboveNRB = Math.max(0, gifts - nilRateBand);
+  nilRateBand = Math.max(0, nilRateBand - gifts);
 
   // RNRB if passing property to children/grandchildren
   if (toChildren && property > 0) {
@@ -115,6 +119,8 @@ function calculateIHT() {
       const reduction = Math.min(residenceNilRate, excess / 2);
       residenceNilRate = Math.max(0, residenceNilRate - reduction);
     }
+    // RNRB can't be more than the home is worth
+    residenceNilRate = Math.min(residenceNilRate, property);
   }
 
   const totalNilRate = nilRateBand + residenceNilRate;
@@ -130,18 +136,15 @@ function calculateIHT() {
   let taxableAmount = Math.max(0, taxableEstate - spouseExemption - totalNilRate);
 
   // 6. Gifts in last 7 years (PETs that failed)
-  // Gifts above the NRB are taxed - we simplify here
-  let giftTax = 0;
-  if (gifts > 0) {
-    // Gifts use up the NRB first
-    const giftsAboveNRB = Math.max(0, gifts - nilRateBand);
-    giftTax = giftsAboveNRB * IHT_RATE;
-    // Note: taper relief would apply based on years
-  }
+  // Highest possible tax on them: taper relief lowers it for gifts made 3+ years before death.
+  // Normally paid by the person who received the gift, not by the estate.
+  const giftTax = giftsAboveNRB * IHT_RATE;
 
   // 7. Apply IHT rate
   let useCharityRate = false;
-  if (charity > 0 && charity >= (netEstate * 0.10)) {
+  // The 10% test is against the net estate after the NRB (but not the RNRB)
+  const charityBaseline = Math.max(0, netEstate - nilRateBand);
+  if (charity > 0 && charity >= charityBaseline * 0.10) {
     useCharityRate = true;
   }
   const rate = useCharityRate ? IHT_CHARITY_RATE : IHT_RATE;
@@ -173,7 +176,7 @@ function calculateIHT() {
   updateBreakdownTable({
     grossEstate, debts: debts, netEstate, charitableDeduction, taxableEstate,
     spouseExemption, nilRateBand, residenceNilRate, totalNilRate,
-    taxableAmount, rate, totalIHT, beneficiariesReceive, status
+    taxableAmount, rate, totalIHT, beneficiariesReceive, status, gifts
   });
 }
 
@@ -181,7 +184,8 @@ function displayResults(data) {
   // Main result
   document.getElementById('totalIHT').textContent = formatCurrency(data.totalIHT, 0);
   document.getElementById('ihtSubtext').textContent =
-    data.status === 'married' ? 'Spouse exemption — no IHT on first death' :
+    data.giftTax > 0 ? `Plus up to ${formatCurrency(data.giftTax, 0)} on gifts, usually paid by whoever received them` :
+    data.status === 'married' ? 'Spouse exemption: no IHT on first death' :
     data.totalIHT === 0 ? 'Your estate is within the tax-free threshold' :
     `${data.effectiveRate.toFixed(1)}% effective rate on your estate`;
 
@@ -345,7 +349,7 @@ function updateBreakdownTable(data) {
     rows.push({ component: 'Spouse Exemption', calculation: 'Everything to spouse is exempt', rate: '100%', amount: -data.netEstate, highlight: true });
     rows.push({ component: 'Inheritance Tax Due', calculation: 'No IHT on first death', rate: '0%', amount: 0, highlight: true });
   } else {
-    rows.push({ component: 'Nil-Rate Band (NRB)', calculation: data.status === 'widowed' ? '£325k × 2 (transferable)' : '£325,000 threshold', rate: '0%', amount: -data.nilRateBand });
+    rows.push({ component: 'Nil-Rate Band (NRB)', calculation: (data.status === 'widowed' ? '£325k × 2 (transferable)' : '£325,000 threshold') + (data.gifts > 0 ? ', less gifts in last 7 years' : ''), rate: '0%', amount: -data.nilRateBand });
 
     if (data.residenceNilRate > 0) {
       rows.push({ component: 'Residence Nil-Rate Band', calculation: data.status === 'widowed' ? '£175k × 2 (home to children)' : '£175k (home to children)', rate: '0%', amount: -data.residenceNilRate });
