@@ -146,6 +146,29 @@
   max-height: 150px;
 }
 
+/* Pictures */
+.tile-picture {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 150px;
+  margin: auto;
+}
+
+.tile-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  column-gap: 1.5rem;
+}
+
+.tile-side .tile-picture {
+  grid-area: 1 / 2 / 4 / 3;
+  height: 170px;
+  margin: 0;
+  align-self: end;
+}
+
 /* Sliders */
 .tile label span {
   display: flex;
@@ -348,5 +371,9 @@
 
   .tile-wide {
     grid-column: auto;
+  }
+
+  .tile-side .tile-picture {
+    height: 120px;
   }
 }
