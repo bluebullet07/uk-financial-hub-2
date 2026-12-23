@@ -1637,3 +1637,59 @@ table tbody tr:last-child td {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   Cookie choice
+   ========================================================================== */
+.cookie-banner {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: var(--z-modal);
+  max-width: 34rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 2px solid var(--text-primary);
+  border-radius: 1rem;
+  box-shadow: 0 8px 30px rgba(20, 22, 26, 0.18);
+}
+
+.cookie-banner p {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.cookie-banner a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.cookie-banner-buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Both choices look the same, so neither is pushed */
+.cookie-banner .btn {
+  flex: 1;
+  min-height: 44px;
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+
+.cookie-banner .btn:hover {
+  background: var(--primary-dark);
+}
+
+.footer .cookie-choices {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
