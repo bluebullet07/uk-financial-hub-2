@@ -202,6 +202,13 @@
             </div>
           </div>
 
+          <h4 style="margin: 1.5rem 0 1rem; color: var(--text-primary);">💰 Where the Money Comes From</h4>
+          <ul class="result-breakdown">
+            <li><span>Initial investment</span><strong id="breakdownInitial">£0</strong></li>
+            <li><span>Monthly contributions (×<span id="monthCount">0</span>)</span><strong id="breakdownMonthly">£0</strong></li>
+            <li><span>Interest</span><strong id="breakdownInterest">£0</strong></li>
+          </ul>
+
           <div class="chart-tabs">
             <button class="chart-tab active" onclick="switchChart('growth')">Growth Timeline</button>
             <button class="chart-tab" onclick="switchChart('breakdown')">Breakdown</button>
@@ -242,6 +249,76 @@
       <div class="info-section">
         <h2>The Power of Compound Interest</h2>
         <p>Compound interest means earning interest on your interest. It's one of the most powerful forces in finance and can dramatically accelerate your savings growth over time.</p>
+
+        <h3>How It Builds Up</h3>
+        <p>Put £10,000 in at 5% a year and the first year earns £500. The second year earns 5% of £10,500, which is £525. By year 10, a single year earns about £776 without you adding a penny.</p>
+
+        <h3>What the Calculator Assumes</h3>
+        <ul>
+          <li>The interest rate stays the same for the whole period</li>
+          <li>Monthly contributions go in at the end of each month</li>
+          <li>Nothing is taken out, and tax and inflation are ignored</li>
+        </ul>
+
+        <h3>Three Ways to Earn More</h3>
+        <ul>
+          <li><strong>Start sooner:</strong> the last years earn the most, so extra years at the end count for a lot</li>
+          <li><strong>Leave the interest in:</strong> taking it out turns it into <a href="simple-interest-calculator.html">simple interest</a></li>
+          <li><strong>Check your rate:</strong> many savings accounts drop to a lower rate after the first year</li>
+        </ul>
+      </div>
+
+      <div class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">Does it matter how often interest is added?</button>
+          <div class="faq-answer">
+            <p>Only a little. £10,000 at 5% for 10 years, with nothing else paid in, grows to:</p>
+            <ul><li><strong>Added yearly:</strong> £16,289</li><li><strong>Added monthly:</strong> £16,470</li><li><strong>Added daily:</strong> £16,487</li></ul>
+            <p>The rate and the number of years matter much more.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">Should I enter the AER or the gross rate?</button>
+          <div class="faq-answer">
+            <p>Use the AER if you can, and set the compounding frequency to <strong>Annually</strong>. The AER already includes the effect of interest being added during the year, so choosing Monthly would count it twice.</p>
+            <p>If you only have the gross rate, enter it and choose how often your account adds interest.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">How long will it take to double my money?</button>
+          <div class="faq-answer">
+            <p>Divide 72 by the interest rate for a quick estimate. At 4% it takes about 18 years, and at 6% about 12 years. This is for a single amount with nothing else paid in.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">Will I pay tax on the interest?</button>
+          <div class="faq-answer">
+            <p>You might. Most basic-rate taxpayers can earn £1,000 of savings interest a year tax-free, and most higher-rate taxpayers £500. Anything above that is taxed, unless it is in an ISA. The calculator shows interest before tax.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">Does the result allow for inflation?</button>
+          <div class="faq-answer">
+            <p>No. If prices rise 2.5% a year, £10,000 in 10 years buys what about £7,800 buys today. If your interest rate is below inflation, your balance grows but buys less.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">What does "Effective Rate" mean in the results?</button>
+          <div class="faq-answer">
+            <p>It is the total interest as a percentage of everything you paid in, over the whole period. It isn't a yearly rate, so don't compare it with the rate on a savings account.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <p><strong>⚠️ Disclaimer:</strong> The results are estimates that assume a steady rate throughout. Savings rates change, and investments can fall as well as rise. This is for guidance only and is not financial advice.</p>
       </div>
     </div>
   </main>

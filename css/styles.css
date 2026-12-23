@@ -1493,6 +1493,20 @@ table tbody tr:last-child td {
 
 
 
+.result-breakdown {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.result-breakdown li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
 /* ==========================================================================
    FAQ SECTION
    ========================================================================== */
@@ -1548,11 +1562,13 @@ table tbody tr:last-child td {
 .faq-answer {
   max-height: 0;
   overflow: hidden;
+  visibility: hidden; /* keeps links in closed answers out of the tab order */
   transition: max-height 0.3s ease;
   color: var(--text-secondary);
 }
 
 .faq-item.active .faq-answer {
+  visibility: visible;
   max-height: 2000px;
   padding: 1.25rem;
 }
@@ -1568,6 +1584,11 @@ table tbody tr:last-child td {
 
 .faq-answer strong {
   color: var(--text-primary);
+}
+
+.faq-answer ul {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
 }
 
 .faq-answer ul,

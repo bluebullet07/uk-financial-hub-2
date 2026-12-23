@@ -25,12 +25,13 @@ function calculate() {
   yearlyData = [];
   let balance = P;
   let totalContrib = P;
-  const monthlyRate = r / 12;
+  // Growth over one month when interest is added n times a year
+  const monthlyGrowth = Math.pow(1 + r / n, n / 12);
   
   for (let year = 0; year <= t; year++) {
     if (year > 0) {
       for (let month = 0; month < 12; month++) {
-        balance = balance * (1 + monthlyRate) + monthlyContrib;
+        balance = balance * monthlyGrowth + monthlyContrib;
         totalContrib += monthlyContrib;
       }
     }
@@ -53,6 +54,11 @@ function calculate() {
   document.getElementById('effectiveRate').textContent = effectiveRate + '%';
   document.getElementById('growthMultiple').textContent = multiple + 'x';
   document.getElementById('subtitle').textContent = `After ${t} years at ${rate.value}%`;
+  
+  document.getElementById('breakdownInitial').textContent = formatCurrency(P);
+  document.getElementById('monthCount').textContent = t * 12;
+  document.getElementById('breakdownMonthly').textContent = formatCurrency(monthlyContrib * 12 * t);
+  document.getElementById('breakdownInterest').textContent = formatCurrency(interest);
   
   updateCharts();
   updateTable();

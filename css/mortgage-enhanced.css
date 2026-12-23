@@ -473,6 +473,10 @@
     font-size: 0.75rem;
   }
   
+  .payment-schedule-section {
+    padding: 1.5rem 1rem;
+  }
+  
   .schedule-table th,
   .schedule-table td {
     padding: 0.5rem;

@@ -179,9 +179,11 @@ function initFAQ() {
   const faqItems = document.querySelectorAll('.faq-question');
   
   faqItems.forEach(question => {
+    question.setAttribute('aria-expanded', 'false');
     question.addEventListener('click', () => {
       const faqItem = question.parentElement;
-      faqItem.classList.toggle('active');
+      const isOpen = faqItem.classList.toggle('active');
+      question.setAttribute('aria-expanded', isOpen);
     });
   });
 }

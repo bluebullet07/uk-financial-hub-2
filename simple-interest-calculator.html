@@ -143,10 +143,93 @@
               <div class="result-value-mini" id="finalAmount">£0</div>
             </div>
           </div>
+          <h4 style="margin: 1.5rem 0 1rem; color: var(--text-primary);">💰 Interest Breakdown</h4>
+          <ul class="result-breakdown">
+            <li><span>Each year</span><strong id="interestYearly">£0</strong></li>
+            <li><span>Each month</span><strong id="interestMonthly">£0</strong></li>
+            <li><span>Each day</span><strong id="interestDaily">£0</strong></li>
+          </ul>
           <div class="chart-container">
             <canvas id="simpleChart"></canvas>
           </div>
         </div>
+      </div>
+
+      <div class="payment-schedule-section">
+        <h2>📊 Year-by-Year: Simple vs Compound</h2>
+        <p class="text-muted">The last column shows the same money if interest were added once a year and earned interest itself.</p>
+        <div class="schedule-table-container">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Interest</th>
+                <th>Total</th>
+                <th>If compounded</th>
+              </tr>
+            </thead>
+            <tbody id="yearlyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h2>How Simple Interest Works</h2>
+        <p>Simple interest is charged only on the original amount, called the principal. Interest never earns interest, so you pay or receive the same amount every year.</p>
+
+        <h3>The Formula</h3>
+        <p><strong>Interest = principal × yearly rate × years</strong></p>
+
+        <h3>When It Makes a Difference</h3>
+        <ul>
+          <li><strong>Borrowing:</strong> simple interest costs you less than compound interest at the same rate</li>
+          <li><strong>Saving:</strong> simple interest earns you less than compound interest at the same rate</li>
+          <li><strong>Over one year:</strong> the two are the same if interest is added once a year. The gap opens from year two</li>
+        </ul>
+      </div>
+
+      <div class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">How do I work out simple interest myself?</button>
+          <div class="faq-answer">
+            <p>Multiply the amount by the yearly rate and the number of years. For £10,000 at 5% for 5 years: £10,000 × 0.05 × 5 = <strong>£2,500</strong>.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">How do I work out interest for days or months?</button>
+          <div class="faq-answer">
+            <p>Work out one year's interest, then take the share you need. For £10,000 at 5%, a year is £500. For 90 days, it is £500 × 90 ÷ 365 = <strong>£123.29</strong>. For 3 months, it is £500 × 3 ÷ 12 = <strong>£125</strong>.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">Where is simple interest used in the UK?</button>
+          <div class="faq-answer">
+            <p>Common examples are:</p>
+            <ul><li>Interest HMRC charges on tax paid late</li><li>Interest on late payments between businesses, which is 8% plus the Bank of England base rate by law, unless the contract says otherwise</li><li>Interest claimed on money owed in the county court, often 8% a year</li><li>Savings accounts that pay the interest out to you instead of adding it to the balance</li></ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">Does my savings account pay simple or compound interest?</button>
+          <div class="faq-answer">
+            <p>If the interest stays in the account, you earn interest on it too, which is compound. If it is paid into another account and you spend it, it works like simple interest. Use the <a href="compound-interest-calculator.html">compound interest calculator</a> if it stays in.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">Can I use this for a personal loan or car finance?</button>
+          <div class="faq-answer">
+            <p>Not to find your repayments. With most loans you pay back part of the debt each month, so interest is charged on a shrinking balance. This calculator assumes the full amount is owed until the end, so it would show too much interest.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <p><strong>⚠️ Disclaimer:</strong> The results are estimates that assume a steady rate throughout. Your lender or bank may work out interest differently. This is for guidance only and is not financial advice.</p>
       </div>
     </div>
   </main>

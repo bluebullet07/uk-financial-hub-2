@@ -150,10 +150,114 @@
               <div class="result-value-mini" id="totalReturns">£0</div>
             </div>
           </div>
+          <h4 style="margin: 1.5rem 0 1rem; color: var(--text-primary);">💰 Where the Money Comes From</h4>
+          <ul class="result-breakdown">
+            <li><span>Lump sum</span><strong id="breakdownLump">£0</strong></li>
+            <li><span>Monthly payments (×<span id="monthCount">0</span>)</span><strong id="breakdownMonthly">£0</strong></li>
+            <li><span>Growth</span><strong id="breakdownGrowth">£0</strong></li>
+          </ul>
           <div class="chart-container">
             <canvas id="investmentChart"></canvas>
           </div>
         </div>
+      </div>
+
+      <div class="payment-schedule-section">
+        <h2>🔄 What If Returns Are Different?</h2>
+        <div class="schedule-table-container">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Return</th>
+                <th>Value</th>
+                <th>Growth</th>
+              </tr>
+            </thead>
+            <tbody id="scenarioTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="payment-schedule-section">
+        <h2>📊 Year-by-Year Growth</h2>
+        <div class="schedule-table-container">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Paid in</th>
+                <th>Growth</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody id="yearlyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h2>How Investment Growth Works</h2>
+        <p>Your returns are added to your investment, so the next year's returns are earned on a bigger amount. That is why the growth column speeds up in later years, even though you pay in the same each month.</p>
+
+        <h3>What the Calculator Assumes</h3>
+        <ul>
+          <li>The return is the same every month. Real investments go up and down</li>
+          <li>Monthly payments go in at the end of each month</li>
+          <li>All returns are reinvested, and nothing is taken out</li>
+          <li>There are no fees, tax or inflation</li>
+        </ul>
+
+        <h3>What Changes the Result Most</h3>
+        <ul>
+          <li><strong>Time:</strong> change the period from 10 to 20 years and compare the growth</li>
+          <li><strong>The return:</strong> even 1 point a year adds up over a long period</li>
+          <li><strong>How much you pay in:</strong> the only one of the three you control directly</li>
+        </ul>
+      </div>
+
+      <div class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">What rate of return should I enter?</button>
+          <div class="faq-answer">
+            <p>Nobody can know in advance, so try more than one. The comparison table above shows your result with returns 2 points lower and 2 points higher. Real returns also jump around from year to year, and can be negative.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">How much difference do fees make?</button>
+          <div class="faq-answer">
+            <p>More than most people expect, because they are taken every year. With £10,000 plus £500 a month for 10 years, 7% growth gives about £106,600. With 1% in fees, that falls to about £100,100.</p>
+            <p>The calculator doesn't take fees off, so subtract them from your return first.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">Is a lump sum better than investing monthly?</button>
+          <div class="faq-answer">
+            <p>If returns were steady, yes, because the money is invested for longer. At 7% for 10 years, £60,000 invested on day one becomes about £120,600. The same £60,000 paid in at £500 a month becomes about £86,500.</p>
+            <p>Real markets aren't steady. Investing monthly spreads your purchases, so you don't put everything in just before a fall.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">Will I pay tax on these returns?</button>
+          <div class="faq-answer">
+            <p>Not inside a Stocks and Shares ISA. Outside one, in 2026/27 you may pay tax on dividends above £500 a year, and on gains above £3,000 when you sell. Try the <a href="isa-calculator.html">ISA calculator</a> for tax-free investing.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">Is my money protected if investments fall?</button>
+          <div class="faq-answer">
+            <p>No. The Financial Services Compensation Scheme can pay up to £85,000 if a UK-authorised investment firm fails and can't return your money. It doesn't cover investments simply losing value.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <p><strong>⚠️ Disclaimer:</strong> The results are estimates that assume a steady rate throughout. Investments can fall as well as rise, and you may get back less than you put in. This is for guidance only and is not financial advice.</p>
       </div>
     </div>
   </main>

@@ -7,23 +7,28 @@ const period = document.getElementById('period');
 
 [lumpSum, monthlyInv, returnRate, period].forEach(el => el.addEventListener('input', calculateInvestment));
 
+// Value at the end of each year, with monthly payments made at the end of each month
+function projectGrowth(initial, monthly, rate, years) {
+  let balance = initial;
+  const yearlyData = [{ year: 0, balance, invested: initial }];
+  
+  for (let year = 1; year <= years; year++) {
+    for (let month = 0; month < 12; month++) {
+      balance = balance * (1 + rate / 12) + monthly;
+    }
+    yearlyData.push({ year, balance, invested: initial + monthly * 12 * year });
+  }
+  return yearlyData;
+}
+
 function calculateInvestment() {
   const initial = parseFloat(lumpSum.value) || 0;
   const monthly = parseFloat(monthlyInv.value) || 0;
   const rate = (parseFloat(returnRate.value) || 0) / 100;
   const years = parseInt(period.value) || 10;
   
-  let balance = initial;
-  const monthlyRate = rate / 12;
-  const yearlyData = [{ year: 0, balance: initial }];
-  
-  for (let year = 1; year <= years; year++) {
-    for (let month = 0; month < 12; month++) {
-      balance = balance * (1 + monthlyRate) + monthly;
-    }
-    yearlyData.push({ year: year, balance: balance });
-  }
-  
+  const yearlyData = projectGrowth(initial, monthly, rate, years);
+  const balance = yearlyData[years].balance;
   const totalInvested = initial + (monthly * 12 * years);
   const totalReturns = balance - totalInvested;
   
@@ -31,7 +36,42 @@ function calculateInvestment() {
   document.getElementById('totalInvested').textContent = formatCurrency(totalInvested);
   document.getElementById('totalReturns').textContent = formatCurrency(totalReturns);
   
+  document.getElementById('breakdownLump').textContent = formatCurrency(initial);
+  document.getElementById('monthCount').textContent = years * 12;
+  document.getElementById('breakdownMonthly').textContent = formatCurrency(monthly * 12 * years);
+  document.getElementById('breakdownGrowth').textContent = formatCurrency(totalReturns);
+  
+  updateScenarioTable(initial, monthly, rate, years);
+  updateYearlyTable(yearlyData);
   updateChart(yearlyData);
+}
+
+// The chosen return next to one 2 points lower and one 2 points higher
+function updateScenarioTable(initial, monthly, rate, years) {
+  const tbody = document.getElementById('scenarioTableBody');
+  tbody.innerHTML = '';
+  [rate - 0.02, rate, rate + 0.02].forEach(scenarioRate => {
+    const { balance, invested } = projectGrowth(initial, monthly, scenarioRate, years)[years];
+    const label = `${parseFloat((scenarioRate * 100).toFixed(2))}%`;
+    tbody.insertRow().innerHTML = `
+      <td>${scenarioRate === rate ? `<strong>${label} (your choice)</strong>` : label}</td>
+      <td><strong>${formatCurrency(balance, 0)}</strong></td>
+      <td>${formatCurrency(balance - invested, 0)}</td>
+    `;
+  });
+}
+
+function updateYearlyTable(data) {
+  const tbody = document.getElementById('yearlyTableBody');
+  tbody.innerHTML = '';
+  data.slice(1).forEach(d => {
+    tbody.insertRow().innerHTML = `
+      <td>${d.year}</td>
+      <td>${formatCurrency(d.invested, 0)}</td>
+      <td>${formatCurrency(d.balance - d.invested, 0)}</td>
+      <td><strong>${formatCurrency(d.balance, 0)}</strong></td>
+    `;
+  });
 }
 
 function updateChart(data) {
