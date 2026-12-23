@@ -31,7 +31,7 @@ function updateChart(principal, interest) {
       labels: ['Principal', 'Interest'],
       datasets: [{
         data: [principal, interest],
-        backgroundColor: ['#ff6f52', '#5fb3a8'],
+        backgroundColor: ['#ff6a3d', '#4fc08d'],
         borderWidth: 0
       }]
     },
@@ -39,7 +39,7 @@ function updateChart(principal, interest) {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { position: 'bottom', labels: { color: '#434c52' } },
+        legend: { position: 'bottom', labels: { color: '#454b57' } },
         tooltip: {
           callbacks: {
             label: function(context) {

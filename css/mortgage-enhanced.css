@@ -114,8 +114,9 @@
   color: var(--primary-color);
 }
 
-.chart-tab.active {
-  color: var(--primary-color);
+.chart-tab.active,
+.chart-tab.active:hover {
+  color: #ffffff;
   border-bottom-color: var(--primary-color);
 }
 
@@ -149,8 +150,7 @@
 }
 
 .schedule-table thead {
-  background-color: var(--primary-color);
-  color: white;
+  background: var(--bg-light);
 }
 
 .schedule-table th {

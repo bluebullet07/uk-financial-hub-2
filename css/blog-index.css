@@ -108,9 +108,16 @@
   overflow: hidden;
 }
 
+/* Each guide takes the next colour from the homepage tiles */
+.article-card:nth-of-type(6n + 1) .article-image { background: var(--yellow); }
+.article-card:nth-of-type(6n + 2) .article-image { background: var(--primary); }
+.article-card:nth-of-type(6n + 3) .article-image { background: #b8f0d2; }
+.article-card:nth-of-type(6n + 4) .article-image { background: #ffd0c2; }
+.article-card:nth-of-type(6n + 5) .article-image { background: #dcd6ff; }
+.article-card:nth-of-type(6n + 6) .article-image { background: var(--accent); }
+
 .article-icon {
   font-size: 5rem;
-  opacity: 0.25;
 }
 
 .article-badge {
@@ -172,7 +179,7 @@
 }
 
 .article-category.tax {
-  background: #d9efec;
+  background: #e2e8ff;
   color: var(--primary);
 }
 

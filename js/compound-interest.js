@@ -69,8 +69,8 @@ function updateCharts() {
       datasets: [{
         label: 'Balance',
         data: yearlyData.map(d => d.balance),
-        borderColor: '#0b5d63',
-        backgroundColor: 'rgba(11, 93, 99, 0.1)',
+        borderColor: '#1d3fd8',
+        backgroundColor: 'rgba(29, 63, 216, 0.1)',
         fill: true,
         tension: 0.4
       }]
@@ -81,9 +81,9 @@ function updateCharts() {
       plugins: { legend: { display: false } },
       scales: {
         y: {
-          grid: { color: '#d5dcdc' },
+          grid: { color: '#d9dce3' },
           ticks: {
-            color: '#434c52',
+            color: '#454b57',
             callback: function(value) {
               return '£' + (value / 1000).toFixed(0) + 'k';
             }
@@ -103,7 +103,7 @@ function updateCharts() {
       labels: ['Contributions', 'Interest Earned'],
       datasets: [{
         data: [final.contributions, final.interest],
-        backgroundColor: ['#ff6f52', '#5fb3a8'],
+        backgroundColor: ['#ff6a3d', '#4fc08d'],
         borderWidth: 0
       }]
     },
@@ -111,7 +111,7 @@ function updateCharts() {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { position: 'bottom', labels: { color: '#434c52' } },
+        legend: { position: 'bottom', labels: { color: '#454b57' } },
         tooltip: {
           callbacks: {
             label: function(context) {

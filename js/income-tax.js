@@ -213,12 +213,12 @@ function updateTaxBreakdownChart(income, tax, ni, pension, studentLoan) {
   
   const data = [netIncome, tax, ni];
   const labels = ['Take-Home Pay', 'Income Tax', 'National Insurance'];
-  const colors = ['#5fb3a8', '#d9483a', '#f2b880'];
+  const colors = ['#4fc08d', '#d9483a', '#f2c230'];
   
   if (pension > 0) {
     data.push(pension);
     labels.push('Pension');
-    colors.push('#7a9fb0');
+    colors.push('#8b9cf0');
   }
   
   if (studentLoan > 0) {
@@ -283,7 +283,7 @@ function updateTaxBandsChart(breakdown) {
       datasets: [{
         label: 'Tax Paid',
         data: taxPaid,
-        backgroundColor: '#0b5d63',
+        backgroundColor: '#1d3fd8',
         borderWidth: 0
       }]
     },
@@ -303,9 +303,9 @@ function updateTaxBandsChart(breakdown) {
       scales: {
         y: {
           beginAtZero: true,
-          grid: { color: '#d5dcdc' },
+          grid: { color: '#d9dce3' },
           ticks: {
-            color: '#434c52',
+            color: '#454b57',
             callback: function(value) {
               return '£' + (value / 1000).toFixed(0) + 'k';
             }
@@ -352,7 +352,7 @@ function updateTaxBandTable(breakdown) {
     `;
     
     if (band.name.includes('Personal Allowance')) {
-      row.style.backgroundColor = 'rgba(95, 179, 168, 0.2)';
+      row.style.backgroundColor = 'rgba(79, 192, 141, 0.2)';
     }
   });
 }

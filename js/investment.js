@@ -45,8 +45,8 @@ function updateChart(data) {
       datasets: [{
         label: 'Investment Value',
         data: data.map(d => d.balance),
-        borderColor: '#5fb3a8',
-        backgroundColor: 'rgba(95, 179, 168, 0.2)',
+        borderColor: '#4fc08d',
+        backgroundColor: 'rgba(79, 192, 141, 0.2)',
         fill: true,
         tension: 0.4
       }]
@@ -56,11 +56,11 @@ function updateChart(data) {
       maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: {
-        x: { ticks: { color: '#434c52' }, grid: { color: '#d5dcdc' } },
+        x: { ticks: { color: '#454b57' }, grid: { color: '#d9dce3' } },
         y: {
-          grid: { color: '#d5dcdc' },
+          grid: { color: '#d9dce3' },
           ticks: {
-            color: '#434c52',
+            color: '#454b57',
             callback: function(value) {
               return '£' + (value / 1000).toFixed(0) + 'k';
             }

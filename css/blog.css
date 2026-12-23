@@ -193,7 +193,7 @@
 .scenario-tip {
   margin-top: 1rem;
   padding: 1rem;
-  background: #d9efec;
+  background: #e2e8ff;
   border-radius: var(--radius-sm);
   font-size: 0.95rem;
 }
@@ -699,7 +699,7 @@
 }
 
 .blog-category.tax {
-  background: #d9efec;
+  background: #e2e8ff;
   color: var(--primary);
 }
 
@@ -1140,4 +1140,15 @@ a.share-btn.facebook {
 
 .blog-post a:not(.cta-button):not(.share-btn):not(.tool-card) {
   text-decoration: underline;
+}
+
+/* Space between a list and the heading or text after it */
+.blog-post > ul,
+.blog-post > ol {
+  margin-bottom: 1.75rem;
+}
+
+/* Long email addresses wrap instead of running off a phone screen */
+.blog-post .cta-box h3 {
+  overflow-wrap: anywhere;
 }

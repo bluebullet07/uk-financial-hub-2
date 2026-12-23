@@ -223,8 +223,8 @@ function updateChart(principal, interest, monthlyPayment, years) {
       datasets: [{
         data: [principal, interest],
         backgroundColor: [
-          '#0b5d63',
-          '#5fb3a8'
+          '#1d3fd8',
+          '#4fc08d'
         ],
         borderWidth: 0
       }]
@@ -236,7 +236,7 @@ function updateChart(principal, interest, monthlyPayment, years) {
         legend: {
           position: 'bottom',
           labels: {
-            color: '#434c52',
+            color: '#454b57',
             padding: 20,
             font: {
               size: 14

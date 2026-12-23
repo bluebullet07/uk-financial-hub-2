@@ -232,7 +232,7 @@ function updateCharts(data) {
   if (data.beneficiariesReceive > 0) {
     chartLabels.push('Beneficiaries Receive');
     chartData.push(data.beneficiariesReceive);
-    chartColors.push('#5fb3a8');
+    chartColors.push('#4fc08d');
   }
   if (data.totalIHT > 0) {
     chartLabels.push('Inheritance Tax (IHT)');
@@ -248,7 +248,7 @@ function updateCharts(data) {
   if (chartData.length === 0) {
     chartLabels.push('Full Estate (Tax-Free)');
     chartData.push(data.netEstate || 1);
-    chartColors.push('#5fb3a8');
+    chartColors.push('#4fc08d');
   }
 
   ihtBreakdownChart = new Chart(ctx1, {
@@ -265,7 +265,7 @@ function updateCharts(data) {
       responsive: true,
       maintainAspectRatio: true,
       plugins: {
-        legend: { position: 'bottom', labels: { padding: 15, font: { size: 11 }, color: '#434c52' } },
+        legend: { position: 'bottom', labels: { padding: 15, font: { size: 11 }, color: '#454b57' } },
         tooltip: {
           callbacks: {
             label: function(context) {
@@ -296,7 +296,7 @@ function updateCharts(data) {
       datasets: [{
         label: 'IHT Bill',
         data: [Math.max(0, singleIHT), Math.max(0, singleWithRNRB), Math.max(0, widowedWithRNRB)],
-        backgroundColor: ['#d9483a', '#f2b880', '#5fb3a8'],
+        backgroundColor: ['#d9483a', '#f2c230', '#4fc08d'],
         borderWidth: 0
       }]
     },
@@ -317,13 +317,13 @@ function updateCharts(data) {
         y: {
           beginAtZero: true,
           ticks: {
-            color: '#5a656b',
+            color: '#5b6270',
             callback: function(value) { return '£' + (value / 1000).toFixed(0) + 'k'; }
           },
-          grid: { color: '#d5dcdc' }
+          grid: { color: '#d9dce3' }
         },
         x: {
-          ticks: { color: '#434c52', font: { size: 11 } },
+          ticks: { color: '#454b57', font: { size: 11 } },
           grid: { display: false }
         }
       }

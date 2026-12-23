@@ -34,7 +34,7 @@
     <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/dropdown-nav.css">
@@ -142,135 +142,115 @@
 
   <!-- Main Content -->
   <main>
-    <!-- Hero Section with quick calculator -->
+    <!-- Hero Section -->
     <section class="home-hero">
       <div class="container">
-        <div class="home-hero-top">
-          <div>
-            <h1>UK Financial Calculators</h1>
-            <p>Professional financial tools for UK residents. Calculate mortgages, tax, investments and more with our free, easy-to-use calculators. Updated for 2026/27.</p>
-          </div>
-          <div>
-            <div class="quick-tabs">
-              <button type="button" data-mode="salary" aria-pressed="true">My salary</button>
-              <button type="button" data-mode="selfEmployed" aria-pressed="false">Self-employed</button>
-              <button type="button" data-mode="home" aria-pressed="false">Buying a home</button>
-            </div>
-            <div class="quick-fields" data-mode="salary">
-              <label>Salary a year (£)<input type="number" id="quickSalary" inputmode="numeric" min="0" step="1000" value="38000"></label>
-              <label>Where you live<select id="quickRegion"><option value="england">England, Wales or NI</option><option value="scotland">Scotland</option></select></label>
-            </div>
-            <div class="quick-fields" data-mode="selfEmployed" hidden>
-              <label>Turnover a year (£)<input type="number" id="quickTurnover" inputmode="numeric" min="0" step="1000" value="38000"></label>
-              <label>Expenses (£)<input type="number" id="quickExpenses" inputmode="numeric" min="0" step="500" value="12000"></label>
-            </div>
-            <div class="quick-fields" data-mode="home" hidden>
-              <label>Property price (£)<input type="number" id="quickPrice" inputmode="numeric" min="0" step="5000" value="300000"></label>
-              <label>You are<select id="quickBuyer"><option value="standard">Moving home</option><option value="firstTime">A first-time buyer</option><option value="additional">Buying an extra property</option></select></label>
-            </div>
-          </div>
-        </div>
-        <div class="quick-result" aria-live="polite">
-          <div><b id="quickLabel">You take home each month</b><output id="quickAnswer">£2,573</output></div>
-          <a id="quickLink" href="income-tax-calculator.html">Add pension or student loan</a>
-        </div>
+        <h1>UK Financial Calculators</h1>
+        <p>Professional financial tools for UK residents. Calculate mortgages, tax, investments and more with our free, easy-to-use calculators. Updated for 2026/27.</p>
       </div>
-      <div class="quick-strip" id="quickStrip" aria-hidden="true"></div>
-      <div class="quick-key"><div class="container" id="quickKey"></div></div>
     </section>
 
-    <!-- Calculator Grid -->
+    <!-- Calculator tiles, kept live by js/home.js -->
     <section class="container">
-      <div class="calculator-grid">
-        <!-- Mortgage Calculator Card -->
-        <article class="calculator-card">
-          <div class="calculator-icon">🏠</div>
-          <h3>Mortgage Calculator</h3>
-          <p>Calculate your monthly mortgage payments, total interest and affordability. Includes overpayment options.</p>
-          <a href="mortgage-calculator.html" class="btn btn-primary btn-full">
-            Calculate Now →
-          </a>
-        </article>
-
-        <!-- Income Tax Calculator Card -->
-        <article class="calculator-card">
-          <div class="calculator-icon">💷</div>
+      <div class="tiles">
+        <article class="tile tile-wide tile-tall tile-blue">
           <h3>Income Tax Calculator</h3>
           <p>Work out your take-home pay after income tax and National Insurance. Covers England, Wales and Scotland.</p>
-          <a href="income-tax-calculator.html" class="btn btn-primary btn-full">
-            Calculate Now →
-          </a>
+          <div class="tile-answer">You take home each month (England)</div>
+          <output id="tileSalaryAnswer" for="tileSalarySlider">£2,573</output>
+          <div class="tile-bar" aria-hidden="true">
+            <i id="tileSalaryBarKeep" class="keep"></i>
+            <i id="tileSalaryBarTax" class="tax"></i>
+            <i id="tileSalaryBarNi" class="ni"></i>
+          </div>
+          <div class="tile-key">
+            <span><i class="keep"></i>You keep <span id="tileSalaryKeep">£30,880</span></span>
+            <span><i class="tax"></i>Income tax <span id="tileSalaryTax">£5,086</span></span>
+            <span><i class="ni"></i>National Insurance <span id="tileSalaryNi">£2,034</span></span>
+          </div>
+          <label for="tileSalarySlider">
+            <span>Salary a year <b id="tileSalaryValue">£38,000</b></span>
+            <input type="range" id="tileSalarySlider" min="12000" max="150000" step="1000" value="38000">
+          </label>
+          <a href="income-tax-calculator.html" class="tile-link">Calculate Now →</a>
         </article>
 
+        <article class="tile tile-wide tile-yellow">
+          <h3>Mortgage Calculator</h3>
+          <p>Calculate your monthly mortgage payments, total interest and affordability. Includes overpayment options.</p>
+          <div><output id="tileMortgageAnswer" for="tileMortgageSlider">£1,334</output> a month over 25 years at 4.5%, as an example</div>
+          <label for="tileMortgageSlider">
+            <span>Borrowing <b id="tileMortgageValue">£240,000</b></span>
+            <input type="range" id="tileMortgageSlider" min="50000" max="800000" step="5000" value="240000">
+          </label>
+          <a href="mortgage-calculator.html" class="tile-link">Calculate Now →</a>
+        </article>
 
-        <!-- self employed tax calculator Card -->
-        <div class="calculator-card">
-          <div class="calculator-icon">💼</div>
-          <h3>Self-Employed Tax Calculator</h3>
-          <p>Calculate income tax and National Insurance</p>
-          <a href="self-employed-tax-calculator.html" class="btn btn-primary btn-full">
-            Calculate Now →
-          </a>
-        </div>
-
-        <!-- Stamp Duty Calculator Card -->
-        <article class="calculator-card">
-          <div class="calculator-icon">🏡</div>
+        <article class="tile tile-peach">
           <h3>Stamp Duty Calculator</h3>
           <p>Calculate stamp duty land tax (SDLT) for England and Northern Ireland. Includes first-time buyer relief.</p>
-          <a href="stamp-duty-calculator.html" class="btn btn-primary btn-full">
-            Calculate Now →
-          </a>
+          <div><output id="tileStampDutyAnswer" for="tileStampDutySlider">£5,000</output><br>if you are moving home</div>
+          <label for="tileStampDutySlider">
+            <span>Home price <b id="tileStampDutyValue">£300,000</b></span>
+            <input type="range" id="tileStampDutySlider" min="100000" max="1000000" step="5000" value="300000">
+          </label>
+          <a href="stamp-duty-calculator.html" class="tile-link">Calculate Now →</a>
         </article>
 
-        <!-- Simple Interest Calculator Card -->
-        <article class="calculator-card">
-          <div class="calculator-icon">💰</div>
-          <h3>Simple Interest Calculator</h3>
-          <p>Calculate simple interest on loans or savings. See how much interest you'll earn or pay over time.</p>
-          <a href="simple-interest-calculator.html" class="btn btn-primary btn-full">
-            Calculate Now →
-          </a>
+        <article class="tile tile-black">
+          <h3>Self-Employed Tax Calculator</h3>
+          <p>Calculate income tax and National Insurance</p>
+          <div><output id="tileSelfEmployedAnswer" for="tileSelfEmployedSlider">£26,948</output><br>yours to keep each year</div>
+          <label for="tileSelfEmployedSlider">
+            <span>Profit <b id="tileSelfEmployedValue">£32,000</b></span>
+            <input type="range" id="tileSelfEmployedSlider" min="10000" max="120000" step="1000" value="32000">
+          </label>
+          <a href="self-employed-tax-calculator.html" class="tile-link">Calculate Now →</a>
         </article>
 
-        <!-- Compound Interest Calculator Card -->
-        <article class="calculator-card">
-          <div class="calculator-icon">📈</div>
+        <article class="tile tile-wide tile-mint">
           <h3>Compound Interest Calculator</h3>
           <p>See how your savings grow with compound interest. Include regular contributions and visualize growth.</p>
-          <a href="compound-interest-calculator.html" class="btn btn-primary btn-full">
-            Calculate Now →
-          </a>
+          <div><output id="tileSavingsAnswer" for="tileSavingsSlider">£82,207</output> after 20 years at 5% a year, as an example. Growth is not guaranteed.</div>
+          <div class="tile-growth" id="tileSavingsChart" aria-hidden="true"></div>
+          <label for="tileSavingsSlider">
+            <span>Saving a month <b id="tileSavingsValue">£200</b></span>
+            <input type="range" id="tileSavingsSlider" min="25" max="1000" step="25" value="200">
+          </label>
+          <a href="compound-interest-calculator.html" class="tile-link">Calculate Now →</a>
         </article>
 
-        <!-- ISA Calculator Card -->
-        <article class="calculator-card">
-          <div class="calculator-icon">💼</div>
+        <article class="tile ">
           <h3>ISA Returns Calculator</h3>
           <p>Calculate potential ISA investment returns with lump sums and regular contributions over time.</p>
-          <a href="isa-calculator.html" class="btn btn-primary btn-full">
-            Calculate Now →
-          </a>
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <path fill="#1d3fd8" d="M20 100h36v16H20zM62 100h36v16H62zM62 80h36v16H62zM104 100h36v16h-36zM104 80h36v16h-36zM104 60h36v16h-36zM146 100h36v16h-36zM146 80h36v16h-36zM146 60h36v16h-36zM146 40h36v16h-36z"/>
+            <path fill="#ff6a3d" d="M146 20h36v16h-36z"/>
+          </svg>
+          <a href="isa-calculator.html" class="tile-link">Calculate Now →</a>
         </article>
 
-        <!-- Investment Calculator Card -->
-        <article class="calculator-card">
-          <div class="calculator-icon">💼</div>
+        <article class="tile tile-lilac">
           <h3>Investment Returns Calculator</h3>
           <p>Calculate potential investment returns with lump sums and regular contributions over time.</p>
-          <a href="investment-calculator.html" class="btn btn-primary btn-full">
-            Calculate Now →
-          </a>
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <path fill="#b9adff" d="M6 104 44 78l30 12 38-40 26 12 48-46v100H6z"/>
+            <path fill="none" stroke="#14161a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M6 104 44 78l30 12 38-40 26 12 48-46"/>
+            <circle cx="186" cy="16" r="10" fill="#ff6a3d"/>
+          </svg>
+          <a href="investment-calculator.html" class="tile-link">Calculate Now →</a>
         </article>
 
-        <!-- Inheritance Tax Calculator Card -->
-        <article class="calculator-card">
-          <div class="calculator-icon">🏛️</div>
+        <article class="tile tile-wide tile-orange">
+          <h3>Simple Interest Calculator</h3>
+          <p>Calculate simple interest on loans or savings. See how much interest you'll earn or pay over time.</p>
+          <a href="simple-interest-calculator.html" class="tile-link">Calculate Now →</a>
+        </article>
+
+        <article class="tile tile-wide">
           <h3>Inheritance Tax Calculator</h3>
           <p>Calculate IHT on your estate with nil-rate bands, spouse exemption and gift planning.</p>
-          <a href="inheritance-tax-calculator.html" class="btn btn-primary btn-full">
-            Calculate Now →
-          </a>
+          <a href="inheritance-tax-calculator.html" class="tile-link">Calculate Now →</a>
         </article>
       </div>
     </section>
@@ -285,7 +265,7 @@
         </div>
         <ol>
           <li><strong>Over £50,000</strong><span>Started April 2026</span></li>
-          <li class="next"><strong>Over £30,000</strong><span>Starts April 2027</span></li>
+          <li><strong>Over £30,000</strong><span>Starts April 2027</span></li>
           <li><strong>Over £20,000</strong><span>Starts April 2028</span></li>
         </ol>
       </div>
@@ -294,25 +274,28 @@
     <!-- Info Section -->
     <section class="container">
       <div class="info-section">
-        <h2>Why Use UK Financial Hub?</h2>
-        <p>Our calculators are specifically designed for UK residents, using current tax rates, bands and regulations for the 2026/27 tax year. All tools are:</p>
-        <ul>
-          <li><strong>Free to use</strong> - No registration or hidden fees</li>
-          <li><strong>Accurate</strong> - Updated with the latest HMRC and government rates</li>
-          <li><strong>Easy to use</strong> - Real-time calculations with sliders and inputs</li>
-          <li><strong>Mobile friendly</strong> - Works perfectly on all devices</li>
-          <li><strong>Privacy focused</strong> - No data collection or tracking</li>
-        </ul>
-        
-        <h3>UK-Specific Features</h3>
-        <p>Unlike generic calculators, we include:</p>
-        <ul>
-          <li>UK tax bands and National Insurance rates</li>
-          <li>Scottish tax system support</li>
-          <li>Stamp duty land tax (SDLT) with first-time buyer relief</li>
-          <li>ISA allowances and pension calculations</li>
-          <li>Student loan repayment plans</li>
-        </ul>
+        <div>
+          <h2>Why Use UK Financial Hub?</h2>
+          <p>Our calculators are specifically designed for UK residents, using current tax rates, bands and regulations for the 2026/27 tax year. All tools are:</p>
+          <ul>
+            <li><strong>Free to use</strong> - No registration or hidden fees</li>
+            <li><strong>Accurate</strong> - Updated with the latest HMRC and government rates</li>
+            <li><strong>Easy to use</strong> - Real-time calculations with sliders and inputs</li>
+            <li><strong>Mobile friendly</strong> - Works perfectly on all devices</li>
+            <li><strong>Privacy focused</strong> - The numbers you enter stay on your device</li>
+          </ul>
+        </div>
+        <div>
+          <h3>UK-Specific Features</h3>
+          <p>Unlike generic calculators, we include:</p>
+          <ul>
+            <li>UK tax bands and National Insurance rates</li>
+            <li>Scottish tax system support</li>
+            <li>Stamp duty land tax (SDLT) with first-time buyer relief</li>
+            <li>ISA allowances and pension calculations</li>
+            <li>Student loan repayment plans</li>
+          </ul>
+        </div>
       </div>
 
       <!-- Disclaimer -->
